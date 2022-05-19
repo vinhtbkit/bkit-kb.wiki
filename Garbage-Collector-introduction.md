@@ -4,13 +4,28 @@ Garbage collection (or GC) is an automated way to reclaim for reuse memory that 
 ### Why do we need it
 * Frees developers from having to manually release memory.
 * Allocates objects on the managed heap efficiently.
-* Reclaims objects that are no longer being used, clears their memory, and keeps the memory available for future allocations. Managed objects automatically get clean content to start with, so their constructors don't have to initialize every data field.
+* Reclaims objects that are no longer being used, clears their memory, and keeps the memory available for future allocations.
 * Provides memory safety by making sure that an object cannot use for itself the memory allocated for another object. 
 
-### Does other language need GC?
-* .NET
-* C
-* Rust
+### Do other languages have GC?
+* .NET: Yes
+* C: No. Developers have to manually allocate / deallocate memory.
+* Rust: No. It uses ownership mechanism.
+
+## Stack and heap
+### Stack
+* It grows and shrinks as new methods are called and returned, respectively.
+* Variables inside the stack exist only as long as the method that created them is running.
+* It's automatically allocated and deallocated when the method finishes execution.
+* If this memory is full, Java throws java.lang.StackOverFlowError.
+* Access to this memory is fast when compared to heap memory.
+* This memory is threadsafe, as each thread operates in its own stack.
+### Heap
+* It's accessed via complex memory management techniques that include the Young Generation, Old or Tenured Generation, and Permanent Generation.
+* If heap space is full, Java throws java.lang.OutOfMemoryError.
+* Access to this memory is comparatively slower than stack memory
+* This memory, in contrast to stack, isn't automatically deallocated. It needs Garbage Collector to free up unused objects so as to keep the efficiency of the memory usage.
+* Unlike stack, a heap isn't threadsafe and needs to be guarded by properly synchronizing the code.
 
 ## How GC works
 ### Java system architecture
