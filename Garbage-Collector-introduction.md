@@ -60,10 +60,20 @@ class Application {
 
 ```
 
+## Java system architecture
+![java-overview](https://raw.githubusercontent.com/sonyynosification/bkit-kb/main/resources/images/javaoverview.png)
+
 ## How GC works
-### Java system architecture
-### Stack and heap
-### GC process
+### Marking
+Mark referenced objects
+![mark](https://www.oracle.com/webfolder/technetwork/tutorials/obe/java/gc01/images/gcslides/Slide3.png)
+### Normal deletion
+![delete](https://www.oracle.com/webfolder/technetwork/tutorials/obe/java/gc01/images/gcslides/Slide1b.png)
+- Delete with compacting
+![delete-compact](https://www.oracle.com/webfolder/technetwork/tutorials/obe/java/gc01/images/gcslides/Slide4.png)
+### Generational Garbage Collection
+
+### JVM Generational
 
 
 ## Types of GC
@@ -77,3 +87,6 @@ class Application {
 ## Common questions
 1. Can we (developer) trigger GC manually?
 2. 
+
+## References
+1. https://www.oracle.com/webfolder/technetwork/tutorials/obe/java/gc01/index.html
