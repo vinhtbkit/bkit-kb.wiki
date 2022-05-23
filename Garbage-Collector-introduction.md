@@ -8,11 +8,12 @@ Garbage collection (or GC) is an automated way to reclaim for reuse memory that 
 * Provides memory safety by making sure that an object cannot use for itself the memory allocated for another object. 
 
 ### Do other languages have GC?
-* .NET: Yes
-* C: No. Developers have to manually allocate / deallocate memory.
+* .NET: Yes.
+* C: No. Developers have to manually allocate / deallocate memory. Forget to do so will result in memory leak.
 * Rust: No. It uses ownership mechanism.
 
 ## Stack and heap
+![heapnstack](https://raw.githubusercontent.com/sonyynosification/bkit-kb/0b84a67df2be9b16ac606880eb017ef2990c43b2/heapnstack.jpeg)
 ### Stack
 * It grows and shrinks as new methods are called and returned, respectively.
 * Variables inside the stack exist only as long as the method that created them is running.
@@ -20,6 +21,7 @@ Garbage collection (or GC) is an automated way to reclaim for reuse memory that 
 * If this memory is full, Java throws java.lang.StackOverFlowError.
 * Access to this memory is fast when compared to heap memory.
 * This memory is threadsafe, as each thread operates in its own stack.
+
 ### Heap
 * It's accessed via complex memory management techniques that include the Young Generation, Old or Tenured Generation, and Permanent Generation.
 * If heap space is full, Java throws java.lang.OutOfMemoryError.
@@ -30,14 +32,15 @@ Garbage collection (or GC) is an automated way to reclaim for reuse memory that 
 ### Allocation
 - Stack:  
   - Local method primitive variables
-  - Reference to object instance in meethod
+  - Reference to object instance in method
   - Function calls
 - Heap
   - Static variables
   - Object 
   - Classes footprints
 
-### Challenge #1
+### Challenge #1:
+From the following program, which are stored on heap and which are stored on stack?
 ```java
 // Application.java
 
