@@ -1,6 +1,14 @@
+# Java Garbage Collector basics
+
+## Java system architecture
+### Overview
+![java-overview](https://raw.githubusercontent.com/sonyynosification/bkit-kb/main/resources/images/javaoverview.png)
+### Hotspot JVM
+![hotspot-jvm](https://github.com/sonyynosification/bkit-kb/raw/main/resources/images/hotspot-jvm.PNG)
+
 ## GC introduction
 ### What is Garbage Collector (GC) in Java?
-Garbage collection (or GC) is an automated way to reclaim for reuse memory that is no longer in use.
+Garbage collection (or GC) is an **automated** way to reclaim for reuse memory that is no longer in use.
 ### Why do we need it
 * Frees developers from having to manually release memory.
 * Allocates objects on the managed heap efficiently.
@@ -39,6 +47,8 @@ Garbage collection (or GC) is an automated way to reclaim for reuse memory that 
   - Object 
   - Classes footprints
 
+**However, this is not supposed to be always correct. It depends on the JVM implementation. **
+
 ### Challenge #1:
 From the following program, which are stored on heap and which are stored on stack?
 ```java
@@ -60,12 +70,15 @@ class Application {
 
 ```
 
-## Java system architecture
-![java-overview](https://raw.githubusercontent.com/sonyynosification/bkit-kb/main/resources/images/javaoverview.png)
+### Challenge #2
+Where is a primitive array stored? E.g:
+```java
+int[] a =  new int[100]{};
+```
 
 ## How GC works
 ### Marking
-Mark referenced objects
+- Mark referenced objects, decide which objects are still "living".
 ![mark](https://github.com/sonyynosification/bkit-kb/raw/main/resources/images/gc-marking.PNG)
 ### Normal deletion
 - Remove unreferenced objects, provide free space.
@@ -74,7 +87,7 @@ Mark referenced objects
 - Compact memory for easier allocation.
 ![delete-compact](https://github.com/sonyynosification/bkit-kb/raw/main/resources/images/gc-compact.PNG)
 ### Generational Garbage Collection
-
+Having to mark and compact all the objects in a JVM is inefficient. As more and more objects are allocated, the list of objects grows and grows leading to longer and longer garbage collection time. However, empirical analysis of applications has shown that most objects are short lived.
 ### JVM Generational
 ![jvm-generational](https://github.com/sonyynosification/bkit-kb/raw/main/resources/images/jvm-generation.PNG)
 
