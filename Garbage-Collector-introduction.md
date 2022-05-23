@@ -27,6 +27,36 @@ Garbage collection (or GC) is an automated way to reclaim for reuse memory that 
 * This memory, in contrast to stack, isn't automatically deallocated. It needs Garbage Collector to free up unused objects so as to keep the efficiency of the memory usage.
 * Unlike stack, a heap isn't threadsafe and needs to be guarded by properly synchronizing the code.
 
+### Allocation
+- Stack:  
+  - Local method primitive variables
+  - Reference to object instance in meethod
+  - Function calls
+- Heap
+  - Static variables
+  - Object 
+  - Classes footprints
+
+### Challenge #1
+```java
+// Application.java
+
+class Application {
+  private int counter = 0;'
+
+  public static void main(String args) {
+    Application app = new Application();
+    app.increase(3);
+  }
+
+  public void increase(int i) {
+    int total = count + i;
+    this.counter = total;
+  }
+}
+
+```
+
 ## How GC works
 ### Java system architecture
 ### Stack and heap
