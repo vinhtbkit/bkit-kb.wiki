@@ -66,15 +66,17 @@ class Application {
 ## How GC works
 ### Marking
 Mark referenced objects
-![mark](https://www.oracle.com/webfolder/technetwork/tutorials/obe/java/gc01/images/gcslides/Slide3.png)
+![mark](https://github.com/sonyynosification/bkit-kb/raw/main/resources/images/gc-marking.PNG)
 ### Normal deletion
-![delete](https://www.oracle.com/webfolder/technetwork/tutorials/obe/java/gc01/images/gcslides/Slide1b.png)
-- Delete with compacting
-![delete-compact](https://www.oracle.com/webfolder/technetwork/tutorials/obe/java/gc01/images/gcslides/Slide4.png)
+- Remove unreferenced objects, provide free space.
+![delete](https://github.com/sonyynosification/bkit-kb/raw/main/resources/images/gc-deletion.PNG)
+### Delete with compacting
+- Compact memory for easier allocation.
+![delete-compact](https://github.com/sonyynosification/bkit-kb/raw/main/resources/images/gc-compact.PNG)
 ### Generational Garbage Collection
 
 ### JVM Generational
-
+![jvm-generational](https://github.com/sonyynosification/bkit-kb/raw/main/resources/images/jvm-generation.PNG)
 
 ## Types of GC
 ### Serial
