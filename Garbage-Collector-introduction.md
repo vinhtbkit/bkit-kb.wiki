@@ -91,6 +91,17 @@ Having to mark and compact all the objects in a JVM is inefficient. As more and 
 ### JVM Generational
 ![jvm-generational](https://github.com/sonyynosification/bkit-kb/raw/main/resources/images/jvm-generation.PNG)
 
+### Challenge #3
+Which 
+```java
+  void someTest() {
+    int a = 1;
+    int b = a;
+    String s = "hello";
+    
+  }
+```
+
 ## Types of GC
 ### Serial
 ### Parallel
@@ -98,10 +109,20 @@ Having to mark and compact all the objects in a JVM is inefficient. As more and 
 
 ## GC configurations
 
+## Best practices
+### Use primitives when possible
+Integer a = 1;
+### Avoid creating unnecessary objects
+new Integer()
+### Use predefined instances
+Collections.emptyList();
+### Stream and Optional
+
 
 ## Common questions
-1. Can we (developer) trigger GC manually?
-2. 
+1. Can we (developers) trigger GC manually?
+2. Which GC collectors to pick for?
+3. Avoid garbage collection?
 
 ## References
 1. https://www.oracle.com/webfolder/technetwork/tutorials/obe/java/gc01/index.html
