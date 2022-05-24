@@ -92,8 +92,9 @@ Having to mark and compact all the objects in a JVM is inefficient. As more and 
 ![jvm-generational](https://github.com/sonyynosification/bkit-kb/raw/main/resources/images/jvm-generation.PNG)
 
 ### Challenge #3
-Which 
+Which objects are eligible for GC?
 ```java
+  static Integer x = 0;
   void someTest() {
     int a = 1;
     int b = a;
@@ -142,6 +143,15 @@ public List<String> getItems() {
 - Do
 ```java
 return Collections.emptyList();
+```
+
+- Don't
+```java
+Integer x = new Integer(i);
+```
+- Do 
+```java
+Integer x = Integer.valueOf(i); // Some commonly used Integers are cached. 
 ```
 ### Stream and Optional
 - Use "primitive" Stream and Optional whenever possible
