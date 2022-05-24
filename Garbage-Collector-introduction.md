@@ -20,6 +20,10 @@ Garbage collection (or GC) is an **automated** way to reclaim for reuse memory t
 * C: No. Developers have to manually allocate / deallocate memory. Forget to do so will result in memory leak.
 * Rust: No. It uses ownership mechanism.
 
+## Problem with GC
+* Affect application performance during execution
+* Can cause "stop the world" event
+
 ## Stack and heap
 ![heapnstack](https://raw.githubusercontent.com/sonyynosification/bkit-kb/0b84a67df2be9b16ac606880eb017ef2990c43b2/heapnstack.jpeg)
 ### Stack
@@ -31,7 +35,10 @@ Garbage collection (or GC) is an **automated** way to reclaim for reuse memory t
 * This memory is threadsafe, as each thread operates in its own stack.
 
 ### Heap
-* It's accessed via complex memory management techniques that include the Young Generation, Old or Tenured Generation, and Permanent Generation.
+* It's accessed via complex memory management techniques that include the
+  * Young Generation,
+  * Old or Tenured Generation,
+  * and Permanent Generation (or Metagen later)
 * If heap space is full, Java throws java.lang.OutOfMemoryError.
 * Access to this memory is comparatively slower than stack memory
 * This memory, in contrast to stack, isn't automatically deallocated. It needs Garbage Collector to free up unused objects so as to keep the efficiency of the memory usage.
@@ -91,22 +98,27 @@ Having to mark and compact all the objects in a JVM is inefficient. As more and 
 ### JVM Generational
 ![jvm-generational](https://github.com/sonyynosification/bkit-kb/raw/main/resources/images/jvm-generation.PNG)
 
-### Challenge #3
-Which objects are eligible for GC?
-```java
-  static Integer x = 0;
-  void someTest() {
-    int a = 1;
-    int b = a;
-    String s = "hello";
-    
-  }
-```
 
 ## Types of GC
+### GC Performance factors
+- Total heap size
+- Young to old ratio
+- Hardware
+### Performance goals
+- Pause time
+- Throughput
 ### Serial
+- Use a single thread to perform GC
+- No threads communication overhead
+- Good when we have limited hardware and no Pause time requirements. Or small application, with small dataset.
 ### Parallel
+- Use multiple threads to perform GC
+- Better for multi processors/threads 
+- Good when we need best performance and no Pause time requirements (batch applications, backend services...) 
 ### G1
+- Work concurrently with application
+- Use lots of hardware resources
+- Best when we need quick response time application (web applications, time sensitive services...)
 
 ## GC configurations
 
