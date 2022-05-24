@@ -111,13 +111,44 @@ Which
 
 ## Best practices
 ### Use primitives when possible
+- Don't
+```java
 Integer a = 1;
-### Avoid creating unnecessary objects
-new Integer()
-### Use predefined instances
-Collections.emptyList();
-### Stream and Optional
+```
+- Do
+```java
+int a = 1;
+```
 
+### Avoid creating unnecessary objects
+- Don't
+```java
+int s = square(new Rectangle(10, 20));
+```
+- Do
+```java
+int s = square(10, 20);
+```
+### Use predefined instances
+- Don't
+```java
+public List<String> getItems() {
+  if (someCondition) {
+    return new ArrayList();
+  }
+}
+```
+
+- Do
+```java
+return Collections.emptyList();
+```
+### Stream and Optional
+- Use "primitive" Stream and Optional whenever possible
+- Think of using for-each or using Stream
+
+### Use third party libs:
+- Chronicle software: https://github.com/OpenHFT
 
 ## Common questions
 1. Can we (developers) trigger GC manually?
