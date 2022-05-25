@@ -54,7 +54,7 @@ Garbage collection (or GC) is an **automated** way to reclaim for reuse memory t
   - Object 
   - Classes footprints
 
-**However, this is not supposed to be always correct. It depends on the JVM implementation. **
+**However, this is not supposed to be always correct. It depends on the JVM implementation.**
 
 ### Challenge #1:
 From the following program, which are stored on heap and which are stored on stack?
@@ -85,6 +85,9 @@ int[] a =  new int[100]{};
 
 ## How GC works
 ### Marking
+- Objects are eligible for GC when **there are no more references to that object**
+  - Reference variable goes out of scope
+  - Reference variable is set to `null`
 - Mark referenced objects, decide which objects are still "living".
 ![mark](https://github.com/sonyynosification/bkit-kb/raw/main/resources/images/gc-marking.PNG)
 ### Normal deletion
@@ -93,6 +96,31 @@ int[] a =  new int[100]{};
 ### Delete with compacting
 - Compact memory for easier allocation.
 ![delete-compact](https://github.com/sonyynosification/bkit-kb/raw/main/resources/images/gc-compact.PNG)
+
+### Challenge #3
+```java
+public class GCDemo {
+    public static ArrayList<Object> l = new ArrayList<>();    
+    public void doIt() {
+        HashMap<String, Object> m = new HashMap<>();     
+        Object o1 = new Object(); // line n1
+        Object o2 = new Object();
+        m.put("o1", o1);
+        o1 = o2; // line n2
+        o1 = null; // line n3
+        l.add(m);
+        m = null; // line n4
+        System.gc();// line n5
+    }
+}
+
+GCDemo demo = new GCDemo();
+demo.doIt();
+demo = null;  // line n6
+```
+
+When does the object created at line n1 become eligible for garbage collection?
+
 ### Generational Garbage Collection
 Having to mark and compact all the objects in a JVM is inefficient. As more and more objects are allocated, the list of objects grows and grows leading to longer and longer garbage collection time. However, empirical analysis of applications has shown that most objects are short lived.
 ### JVM Generational
