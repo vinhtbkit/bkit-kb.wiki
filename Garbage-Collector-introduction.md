@@ -170,14 +170,21 @@ HotSpot JVM defaults:
 |-XX:MaxNewSize | unlimited |
 |-XX:SurvivorRatio | 8 |
 
-### General guidelines:
+### General memory allocation guidelines:
 - Try granting as much memory as possible to the virtual machine.
   - The default size is often too small.
-  - Leave some spaces for other programs
+  - Leave some spaces for other programs.
+  - Should double check pause issues.
 - Setting -Xms and -Xmx to the same value
   - Increases predictability by removing the most important sizing decision from the virtual machine.
   - However, the virtual machine is then unable to compensate if you make a poor choice.
 - Increase the memory as you increase the number of processors, because allocation can be made parallel.
+
+### General tuning strategy:
+- First decide max amount of memories can be allocated. Then test performance with young generation sizes, to find best settings.
+- Keep old generation size large enough to hold all application data and provide some additional space (10% ~ 20%)
+  - Avoid OOM error
+  - Better avoid Major GC
 
 ## Best practices
 ### Use primitives when possible
