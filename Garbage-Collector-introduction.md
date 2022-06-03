@@ -149,6 +149,35 @@ Having to mark and compact all the objects in a JVM is inefficient. As more and 
 - Best when we need quick response time application (web applications, time sensitive services...)
 
 ## GC configurations
+### GC parameters
+| value | descriptions | example |
+|-------|--------------|---------|
+|-Xms    | Starting heap size | -Xms1G, -Xms1m|
+|-Xmx    | Maximum heap size | -Xmx1G, -Xmx1m|
+|-XX:+UseXXXGC | Use specified GC | -XX:+UseSerialGC |
+|-XX:+HeapDumpOnOutOfMemoryError | Create heap dump on OOM error| |
+|-XX:NewRatio | Set Old:New ratio | -XX:NewRatio=2 (1x old = 2x new)|
+|-XX:SurvivorRatio | Each survivor:eden ratio | -XX:SurvivorRatio=8 (1x eden = 8x survivor)|
+|-XX:NewSize | Size of young generation area | -XX:NewSize=10m |
+|-XX:MaxNewSize | Max size of young generation area | -XX:MaxNewSize=10m |
+
+
+HotSpot JVM defaults:
+| Option | Default Value|
+|-|-|
+|-XX:NewRatio | 2|
+|-XX:NewSize | 1310 MB |
+|-XX:MaxNewSize | unlimited |
+|-XX:SurvivorRatio | 8 |
+
+### General guidelines:
+- Try granting as much memory as possible to the virtual machine.
+  - The default size is often too small.
+  - Leave some spaces for other programs
+- Setting -Xms and -Xmx to the same value
+  - Increases predictability by removing the most important sizing decision from the virtual machine.
+  - However, the virtual machine is then unable to compensate if you make a poor choice.
+- Increase the memory as you increase the number of processors, because allocation can be made parallel.
 
 ## Best practices
 ### Use primitives when possible
