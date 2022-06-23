@@ -221,14 +221,18 @@ public List<String> getItems() {
 return Collections.emptyList();
 ```
 
+***
+
 - Don't
 ```java
 Integer x = new Integer(i);
 ```
+
 - Do 
 ```java
 Integer x = Integer.valueOf(i); // Some commonly used Integers are cached. 
 ```
+
 ### Stream and Optional
 - Use "primitive" Stream and Optional whenever possible
 - Think of using for-each or using Stream
@@ -238,8 +242,14 @@ Integer x = Integer.valueOf(i); // Some commonly used Integers are cached.
 
 ## Common questions
 1. Can we (developers) trigger GC manually?
-2. Which GC collectors to pick for?
-3. Avoid garbage collection?
+2. Avoid garbage collection?
+
+## More readings
+- [Inside Java](https://inside.java/) - A good site for reading Java and GC related articles
+- [ZGC](https://docs.oracle.com/en/java/javase/14/gctuning/z-garbage-collector1.html#GUID-9957D441-A99A-4CF5-9522-393E6DE7D898) - A new GC since Java 15
+- [Soft, Weak and Phantom Reference](https://docs.oracle.com/en/java/javase/14/gctuning/other-considerations.html#GUID-A7B0991C-661F-47BE-AEDB-74C6BDBDE181) - Some other considerations on GC
+- [Project Vahalla](https://openjdk.org/projects/valhalla/) - Improving performance of memory management
+- [Compact Strings](https://www.baeldung.com/java-9-compact-string)
 
 ## References
 1. https://www.oracle.com/webfolder/technetwork/tutorials/obe/java/gc01/index.html
