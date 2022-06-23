@@ -96,7 +96,7 @@ int[] a =  new int[100]{};
 ![delete](https://github.com/sonyynosification/bkit-kb/raw/main/resources/images/gc-deletion.PNG)
 ### Delete with compacting
 - Compact memory for easier allocation.
-- During GC, the memory address of objects would be adjusted accordingly 
+- During GC, the memory address of objects would be adjusted accordingly. This would need to trigger a `Stop the world` event
 ![delete-compact](https://github.com/sonyynosification/bkit-kb/raw/main/resources/images/gc-compact.PNG)
 
 ### Challenge #3
