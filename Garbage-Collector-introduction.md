@@ -46,13 +46,14 @@ Garbage collection (or GC) is an **automated** way to reclaim for reuse memory t
 
 ### Allocation
 - Stack:  
-  - Local method primitive variables
-  - Reference to object instance in method
+  - Function's local primitive variables.
+  - Object reference in functions. `
   - Function calls
 - Heap
   - Static variables
   - Object 
   - Classes footprints
+  - And more...
 
 **However, this is not supposed to be always correct. It depends on the JVM implementation.**
 
@@ -129,6 +130,24 @@ When does the object created at line n1 become eligible for garbage collection?
 
 ![jvm-generational](https://github.com/sonyynosification/bkit-kb/raw/main/resources/images/jvm-generation.PNG)
 
+- Young gen: for newly allocated objects
+- Tenured / old gen: for long lived objects
+- Metaspace: for loading classes
+
+1. New objects allocated to `Eden`
+2. When `Eden` is full, memory allocation failed
+3. Minor GC: Mark alive objects of `Eden` and move to `S0`
+4. Repeat step 1,2
+5. Minor GC: Mark alive objects of `Eden` and `S0`, and move to `S1`. `Eden` and `S0` should be empty
+6. Repeat step 1,2
+7. Minor GC: Mark alive objects of `Eden` and `S1`, and move to `S0`. `Eden` and `S1` should be empty
+8. Any objects reached `MaxTenuringThreshold` (default=15) during MinorGC will be "promoted" to `Tenured` (Old gen) zone.
+9. When `Tenured` is full, a MajorGC is executed.
+
+Some other factors may cause Major GC:
+- Developer calls System.gc(), or  Runtime.getRunTime().gc()
+- During minor GC, if the JVM is not able to reclaim enough memory from the eden or survivor spaces, then a major GC may be triggered. 
+- If we set a `MaxMetaspaceSize` option for the JVM and there is not enough space to load new classes, then the JVM triggers a major GC.
 
 ## Types of GC
 ### GC Performance factors
@@ -138,15 +157,18 @@ When does the object created at line n1 become eligible for garbage collection?
 ### Performance goals
 - Pause time
 - Throughput
-### Serial
+### Serial GC
+![serial-gc](https://github.com/sonyynosification/bkit-kb/raw/main/resources/images/serial-gc.png)
 - Use a single thread to perform GC
 - No threads communication overhead
 - Good when we have limited hardware and no Pause time requirements. Or small application, with small dataset.
-### Parallel
+### Parallel GC
+![parallel-gc](https://github.com/sonyynosification/bkit-kb/raw/main/resources/images/parallel-gc.png)
 - Use multiple threads to perform GC
 - Better for multi processors/threads 
 - Good when we need best performance and no Pause time requirements (batch applications, backend services...) 
-### G1
+### G1 GC
+![g1-gc](https://github.com/sonyynosification/bkit-kb/raw/main/resources/images/g1-gc.png)
 - Work concurrently with application
 - Use lots of hardware resources
 - Best when we need quick response time application (web applications, time sensitive services...)
@@ -187,9 +209,9 @@ HotSpot JVM defaults:
 - First decide max amount of memories can be allocated. Then test performance with young generation sizes, to find best settings.
 - Keep old generation size large enough to hold all application data and provide some additional space (10% ~ 20%)
   - Avoid OOM error
-  - Better avoid Major GC
+  - Better avoid **Major GC**
 
-## Best practices
+## Coding best practices
 ### Use primitives when possible
 - Don't
 ```java
@@ -209,6 +231,9 @@ int s = square(new Rectangle(10, 20));
 ```java
 int s = square(10, 20);
 ```
+
+- Wombo combo: select (*) + findAll() + eager fetch 
+
 ### Use predefined instances or cached instances
 - Don't
 ```java
