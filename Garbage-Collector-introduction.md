@@ -95,6 +95,7 @@ int[] a =  new int[100]{};
 ![delete](https://github.com/sonyynosification/bkit-kb/raw/main/resources/images/gc-deletion.PNG)
 ### Delete with compacting
 - Compact memory for easier allocation.
+- During GC, the memory address of objects would be adjusted accordingly 
 ![delete-compact](https://github.com/sonyynosification/bkit-kb/raw/main/resources/images/gc-compact.PNG)
 
 ### Challenge #3
@@ -122,8 +123,10 @@ demo = null;  // line n6
 When does the object created at line n1 become eligible for garbage collection?
 
 ### Generational Garbage Collection
-Having to mark and compact all the objects in a JVM is inefficient. As more and more objects are allocated, the list of objects grows and grows leading to longer and longer garbage collection time. However, empirical analysis of applications has shown that most objects are short lived.
-### JVM Generational
+- Having to mark and compact all the objects in a JVM is inefficient.
+- More objects lead to longer GC time
+- Analysis of applications has shown that most objects are short lived.
+
 ![jvm-generational](https://github.com/sonyynosification/bkit-kb/raw/main/resources/images/jvm-generation.PNG)
 
 
@@ -190,11 +193,11 @@ HotSpot JVM defaults:
 ### Use primitives when possible
 - Don't
 ```java
-Integer a = 1;
+Integer sum = 0;
 ```
 - Do
 ```java
-int a = 1;
+int sum = 1;
 ```
 
 ### Avoid creating unnecessary objects
@@ -206,7 +209,7 @@ int s = square(new Rectangle(10, 20));
 ```java
 int s = square(10, 20);
 ```
-### Use predefined instances
+### Use predefined instances or cached instances
 - Don't
 ```java
 public List<String> getItems() {
@@ -253,3 +256,4 @@ Integer x = Integer.valueOf(i); // Some commonly used Integers are cached.
 
 ## References
 1. https://www.oracle.com/webfolder/technetwork/tutorials/obe/java/gc01/index.html
+2. https://www.freecodecamp.org/news/garbage-collection-in-java-what-is-gc-and-how-it-works-in-the-jvm/
