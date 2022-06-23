@@ -211,6 +211,10 @@ HotSpot JVM defaults:
   - Avoid OOM error
   - Better avoid **Major GC**
 
+### Tools
+- [VisualVM](https://visualvm.github.io/index.html) + Visual GC plugin
+- Java Flight Recorder
+
 ## Coding best practices
 ### Use primitives when possible
 - Don't
@@ -267,6 +271,13 @@ Integer x = Integer.valueOf(i); // Some commonly used Integers are cached.
 
 ### Use third party libs:
 - Chronicle software: https://github.com/OpenHFT
+
+## Summary
+- Stack & heap
+- Mark, Sweep. Stop the world event
+- Generational GC: Young gen, tenured
+- Minor / Major GC
+- GC types/ config
 
 ## Common questions
 1. Can we (developers) trigger GC manually?
