@@ -101,9 +101,15 @@
     spring.jpa.properties.hibernate.physical_naming_strategy=org.springframework.boot.orm.jpa.hibernate.SpringPhysicalNamingStrategy
     ```
    
-2. When using @Transactional must specify "transactionManager" (firstTransactionManager or secondTransactionManager)
+2. When use @Transactional must specify "transactionManager" (firstTransactionManager or secondTransactionManager)
 
-3. When using EntityManager must add @PersistenceContext(unitName = "xx" xx: firstEntityManagerFactory or secondEntityManagerFactory)
+3. When use EntityManager must add @PersistenceContext(unitName = "xx" xx: firstEntityManagerFactory or secondEntityManagerFactory)
+
+4. If use liquibase then add "spring.liquibase.url" to application properties
+
+```shell
+   spring.liquibase.url //is url of datasource E.g: jdbc:postgresql://localhost:5432/first-db
+```
 
 ## Refer
 
