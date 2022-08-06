@@ -1,0 +1,18 @@
+TOC
+- About OAuth2
+  - Resource owner
+  - Client
+  - Authorization Server
+  - Resource server
+- Authorization flows
+  - Authorization code - PKCE
+  - Client credentials
+  - Implicit flow
+  - Device authorization flow
+- Tokens
+  - Access tokens
+  - Refresh tokens
+  - ID tokens
+- Spring Security OAuth (end of life)
+- Spring Security and Spring Authorization Server
+- Using Keycloak
