@@ -36,8 +36,16 @@ TOC
 ## Authorization flows
 ### Authorization Code
 ![image](https://user-images.githubusercontent.com/10216111/188540507-be43b171-672c-485a-9fd1-321c3ba06f01.png)
+- PKCE Enhancement
 
 ### Implicit
+![image](https://user-images.githubusercontent.com/10216111/188546498-8c11fa7c-c23b-4c52-8306-610f8c079c66.png)
+
 ### Resource Owner Password
+![image](https://user-images.githubusercontent.com/10216111/188546736-4ba1e3ce-cc27-498b-83da-ad2d90438102.png)
+
+
 ### Client credentials
+- For Machine-to-Machine use ( like backend service...)
+![image](https://user-images.githubusercontent.com/10216111/188546828-d9984acf-c6a2-4e94-aa16-4e9e8d71acfc.png)
 
