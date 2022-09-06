@@ -49,3 +49,37 @@ TOC
 - For Machine-to-Machine use ( like backend service...)
 ![image](https://user-images.githubusercontent.com/10216111/188546828-d9984acf-c6a2-4e94-aa16-4e9e8d71acfc.png)
 
+## Tokens
+### Access Tokens
+- Allow an application to access an API
+- Contains information regarding user identity or scope 
+- Issued by Identity Provider
+**JWT access token**: self-contained token. No need to call server to validate
+**Opaque access token**: need to call the issuer to validate / get info of token
+
+Sample:
+```
+{
+  "iss": "https://my-domain.auth0.com/",
+  "sub": "auth0|123456",
+  "aud": [
+    "https://example.com/health-api",
+    "https://my-domain.auth0.com/userinfo"
+  ],
+  "azp": "my_client_id",
+  "exp": 1311281970,
+  "iat": 1311280970,
+  "scope": "openid profile read:patients read:admin"
+}
+```
+
+### ID tokens
+- Used by applications to cache user profile
+- Should never be used to access API
+- Should be in JWT format
+
+### Refresh token
+- Used to exchange for new access token
+- Should have a longer time to live than access token
+- Should be invalidated once consumed
+
