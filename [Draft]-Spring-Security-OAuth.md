@@ -49,6 +49,10 @@ TOC
 - For Machine-to-Machine use ( like backend service...)
 ![image](https://user-images.githubusercontent.com/10216111/188546828-d9984acf-c6a2-4e94-aa16-4e9e8d71acfc.png)
 
+### Device code 
+![image](https://user-images.githubusercontent.com/10216111/188549617-8e768cbf-bf6d-4e7b-ac18-b6eefb7f0b59.png)
+
+
 ## Tokens
 ### Access Tokens
 - Allow an application to access an API
