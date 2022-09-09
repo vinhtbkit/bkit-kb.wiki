@@ -29,7 +29,7 @@ TOC
 - Client: Application requesting access to a protected resource on behalf of the Resource Owner.
 - Authorization Server: Server that authenticates the Resource Owner and issues access tokens after getting proper authorization.
 
-![image](https://user-images.githubusercontent.com/10216111/189260659-7b150273-6ca3-4690-8f3f-b9ac590530a3.png)
+![image](https://user-images.githubusercontent.com/10216111/189262967-36e40129-9b62-4dba-8263-3eee2987b07d.png)
 
 ### Authorization Endpoints
 - authorize
@@ -63,7 +63,9 @@ TOC
 **JWT access token**: self-contained token. No need to call server to validate
 **Opaque access token**: need to call the issuer to validate / get info of token
 
-Sample:
+- JWT Format: https://auth0.com/docs/secure/tokens/json-web-tokens/json-web-token-structure
+
+Sample JWT (decoded):
 ```
 {
   "iss": "https://my-domain.auth0.com/",
