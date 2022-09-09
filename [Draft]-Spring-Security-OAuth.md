@@ -29,6 +29,8 @@ TOC
 - Client: Application requesting access to a protected resource on behalf of the Resource Owner.
 - Authorization Server: Server that authenticates the Resource Owner and issues access tokens after getting proper authorization.
 
+![image](https://user-images.githubusercontent.com/10216111/189260659-7b150273-6ca3-4690-8f3f-b9ac590530a3.png)
+
 ### Authorization Endpoints
 - authorize
 - token
