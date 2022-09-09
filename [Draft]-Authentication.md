@@ -1,26 +1,9 @@
-TOC
-1. Types of authentication
-- Password authentication
-- Token authentication
-- Biometric authentication
-- Multi-factor authentication (MFA)
-
-3. Authentication protocols
-- LDAP
-- SAML
-- OIDC
-4. API Authentication method
-- Basic authentication
-- API Keys
-- OAuth 2.0
-5. Authentication strategies for microservices
-- Authentication performed by each microservice
-- Authentication with an authentication service
-- Authentication using API Gateway
 
 ## Terms
 ### Identity Provider (Idp)
+- Services that store and verify user identity
 ### Service Provider
+- Federation partner that provides services to the user
 
 ## Types of authentication
 ### Password authentication
@@ -62,3 +45,8 @@ where `XXXX` is Base64 encoded of `username:password`
 ### OAuth2
 - Often uses `Bearer` token
 - More details: https://github.com/sonyynosification/bkit-kb/wiki/OAuth2-overview
+
+## Authentication strategies for microservices
+### Authentication performed by each microservice
+### Authentication with an authentication service
+### Authentication using API Gateway
