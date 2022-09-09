@@ -57,5 +57,8 @@ An authentication factor is a certain proof that verifies a user’s identity.
 where `XXXX` is Base64 encoded of `username:password` 
 
 ### API keys
+- Uses a custom header, or request parameter to authorize request
 
 ### OAuth2
+- Often uses `Bearer` token
+- More details: https://github.com/sonyynosification/bkit-kb/wiki/OAuth2-overview
