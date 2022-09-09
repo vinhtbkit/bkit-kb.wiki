@@ -89,7 +89,7 @@ Sample JWT (decoded):
 ### Refresh token
 - Used to exchange for new access token
 - Should have a longer time to live than access token
-- Should be invalidated once consumed
+- Should be invalidated once consumed (Refresh Token rotation)
 
 ## References
 - OAuth2 playground: https://www.oauth.com/playground/
