@@ -48,3 +48,14 @@ An authentication factor is a certain proof that verifies a user’s identity.
 ### LDAP
 ### SAML
 ### OIDC
+
+## API Authentication methods
+### Basic authentication
+- Authenticate using username + password
+- Format: 
+`Authorization: Basic XXXX` 
+where `XXXX` is Base64 encoded of `username:password` 
+
+### API keys
+
+### OAuth2
