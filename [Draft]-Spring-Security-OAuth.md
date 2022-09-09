@@ -31,19 +31,29 @@ TOC
 
 ![image](https://user-images.githubusercontent.com/10216111/189262967-36e40129-9b62-4dba-8263-3eee2987b07d.png)
 
-### Authorization Endpoints
-- authorize
-- token
-
 ## Authorization flows
 ### Authorization Code
+- Resource owners are redirected to OAuth2 login, and provide their credentials
+- Clients use authorization_code provided by Authorization Server and exchange for token
 ![image](https://user-images.githubusercontent.com/10216111/188540507-be43b171-672c-485a-9fd1-321c3ba06f01.png)
-- PKCE Enhancement
+
+- This flow exposes client_secret on the web / app and can be exploited
+
+**PKCE Enhancement**
+- Proof Key for Code Exchange
+- Replaces client_secret with `code_challenge` and `code_verifier`
+![image](https://user-images.githubusercontent.com/10216111/189265975-3bf166e5-a11c-4db9-867e-2bff6b673dab.png)
+
 
 ### Implicit
+- Get ID tokens without the use of backend site
+- Should only be used to check for authentication
+- No need to store for client id / secret 
 ![image](https://user-images.githubusercontent.com/10216111/188546498-8c11fa7c-c23b-4c52-8306-610f8c079c66.png)
 
 ### Resource Owner Password
+- For highly trusted apps
+- Authentication directly on client webapp
 ![image](https://user-images.githubusercontent.com/10216111/188546736-4ba1e3ce-cc27-498b-83da-ad2d90438102.png)
 
 
@@ -52,6 +62,7 @@ TOC
 ![image](https://user-images.githubusercontent.com/10216111/188546828-d9984acf-c6a2-4e94-aa16-4e9e8d71acfc.png)
 
 ### Device code 
+- When authentication happens on a device which has difficulty to enter text (smart TV...)
 ![image](https://user-images.githubusercontent.com/10216111/188549617-8e768cbf-bf6d-4e7b-ac18-b6eefb7f0b59.png)
 
 
