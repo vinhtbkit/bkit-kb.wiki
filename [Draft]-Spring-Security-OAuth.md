@@ -89,3 +89,5 @@ Sample:
 - Should have a longer time to live than access token
 - Should be invalidated once consumed
 
+## References
+- OAuth2 playground: https://www.oauth.com/playground/
