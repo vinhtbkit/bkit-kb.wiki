@@ -11,7 +11,16 @@
 - Rolling in additional batch
 - Immutable  
 
+
 **Beanstalk** is considered In-Place deployment since the whole deployment takes place within the existing environment ( from load balancer to ASG)
+
+### Environments
+- Web environment
+  - Single instance
+    - **Rollback deployment policies** require an ELB, so can not be used with Single instance Web env
+  - Load balanced - behind an ELB managed by ASG
+- Worker environment
+  - Create  an SQS queue, install SQS daemon on EC2s, and ASG scaling policy add or remove instances based on queue size
 
 ### CLI
 
