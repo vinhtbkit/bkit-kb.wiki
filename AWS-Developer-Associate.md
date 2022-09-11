@@ -22,5 +22,10 @@
 - Worker environment
   - Create  an SQS queue, install SQS daemon on EC2s, and ASG scaling policy add or remove instances based on queue size
 
-### CLI
+### Configuration
+- **.ebextensions** folder 
+
+### Misc
+- When you let EB define DB, it will be deleted when deleting env
+
 
