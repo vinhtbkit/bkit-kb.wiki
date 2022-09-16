@@ -2,8 +2,12 @@
 ### Filter
 
 ### ApplicationFilterChain
+- Contains a list of filters
+- Requests should be applied with each filter, one by one
 
 ### SecurityFilterChain - FilterChainProxy
+- A special type of filter, registered within `ApplicationFilterChain`
+- Handle authentication
 
 ### AuthenticationManager
 
@@ -20,6 +24,8 @@
 ### AuthenticationPrincipal
 - `@AuthenticationPrincipal` is an annotation, used to resolve `Authentication.getPrincipal()`
 
+## Authorization
+### PrePost authorization
 
 ## Debugging tips
 1. Turn on DEBUG/TRACE log level to understand which filters were called
