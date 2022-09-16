@@ -61,6 +61,7 @@ Under construction...
 2. Debug into `FilterChainProxy` 's `doFilter` method.
 3. Pay attention to CORS or CSRF issues  
 4. When having authorization issues, look for `AccessDecisionManager` subclasses .
+5. Beware of using the legacy spring-security-oauth2: https://github.com/spring-projects/spring-security/wiki/OAuth-2.0-Migration-Guide
 
 ## References
 - https://docs.spring.io/spring-security/reference/servlet/architecture.html
