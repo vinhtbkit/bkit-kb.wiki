@@ -1,3 +1,7 @@
+# Three Pillars of Observability
+Source: https://www.elastic.co/blog/observability-with-the-elastic-stack
+![image](https://user-images.githubusercontent.com/10216111/227838815-8ecddc47-151a-413f-a31d-ae6382c66a22.png)
+
 # ELK Stack explained
 ## Logstash
 It is a data processing pipeline tool that collects, transforms, and enriches data from multiple sources and sends it to Elasticsearch or other destinations.
@@ -47,6 +51,13 @@ ELK stack can be configured to send alerts based on predefined thresholds, patte
 
 
 # Distributed Tracing
+## Why
+### Latency tracking
+One user request or transaction can travel through many different services in different runtime environments. Understanding the latency of each of these services for a particular request is critical to the understanding of the overall performance characteristics of the system as a whole, and provides valuable insight for possible improvements.
+
+### Root cause analysis
+Root cause analysis is even more challenging for applications that build on top of large ecosystems of microservices. Anything can go wrong with any of the services at any time. Distributed tracing is of crucial importance when debugging issues in such a system.
+
 ## Basics
 ![image](https://user-images.githubusercontent.com/10216111/227838163-3ed9ed09-e623-43d2-aac8-5ed8621b2d02.png)
 
