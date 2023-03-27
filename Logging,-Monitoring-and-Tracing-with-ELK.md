@@ -33,6 +33,8 @@ The ELK stack is open source and freely available, making it accessible to organ
 The ELK stack is highly customizable and can be tailored to meet the specific needs of different organizations and use cases. For example, Logstash can be configured to collect data from a wide range of sources, while Elasticsearch can be configured to store data in a variety of formats and structures.
 
 # Logging with ELK
+![image](https://user-images.githubusercontent.com/10216111/227793664-c161925a-d597-48c3-93e2-cec5f5ddddfd.png)
+
 ## Find logs
 
 
