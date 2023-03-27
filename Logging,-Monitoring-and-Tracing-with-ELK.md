@@ -2,9 +2,6 @@
 Source: https://www.elastic.co/blog/observability-with-the-elastic-stack
 ![image](https://user-images.githubusercontent.com/10216111/227838815-8ecddc47-151a-413f-a31d-ae6382c66a22.png)
 
-## Logging
-## Monitoring
-## Tracing
 
 # ELK Stack Overview
 ## Logstash
