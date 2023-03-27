@@ -1,9 +1,3 @@
-# Definitions
-## Logging
-## Monitoring
-## Tracing
-### Distributed Tracing
-
 # ELK Stack explained
 ## Logstash
 It is a data processing pipeline tool that collects, transforms, and enriches data from multiple sources and sends it to Elasticsearch or other destinations.
@@ -52,8 +46,25 @@ With the help of various Beats modules, the ELK stack can be used to monitor inf
 ELK stack can be configured to send alerts based on predefined thresholds, patterns, or anomalies. This enables proactive monitoring and can help reduce response time to issues or anomalies.
 
 
-
 # Distributed Tracing
-## APM Server
-## Spring Project setup
+## The OpenTracing Data Model
+### Trace
+Represents a transaction as it moves through a distributed system. It can be thought of as a directed acyclic graph of Spans.
+### Span
+Represents a logical unit of work that has a name, start time, and duration. Spans may be nested and ordered to model relationships. Spans accept key:value tags as well as fine-grained, time-stamped, structured logs attached to the particular span instance.
+### Trace context
+Trace information that accompanies the distributed transaction, including when it passes the service to service over the network or through a message bus. The context contains the trace identifier, span identifier, and any other data that the tracing system needs to propagate to the downstream service.
+
+![image](https://user-images.githubusercontent.com/10216111/227838163-3ed9ed09-e623-43d2-aac8-5ed8621b2d02.png)
+
+## Elasticsearch APM
+![image](https://user-images.githubusercontent.com/10216111/227828891-33bc1726-e6b1-4f52-9f3b-3a5127085d55.png)
+### APM Agent
+They instrument your code and collect performance data and errors at runtime. This data is buffered for a short period and sent on to APM Server.
+
+### APM Server
+Receives trace data from the agents and processes it to create a transaction trace. It also correlates trace data from different sources to create a complete view of a transaction as it passes through different services and components.
+
+## Visualization
+
 
