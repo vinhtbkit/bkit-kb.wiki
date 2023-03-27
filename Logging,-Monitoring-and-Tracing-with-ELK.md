@@ -47,7 +47,15 @@ ELK stack can be configured to send alerts based on predefined thresholds, patte
 
 
 # Distributed Tracing
-## The OpenTracing Data Model
+## Basics
+![image](https://user-images.githubusercontent.com/10216111/227838163-3ed9ed09-e623-43d2-aac8-5ed8621b2d02.png)
+
+
+## Open Tracing
+![image](https://user-images.githubusercontent.com/10216111/227838542-a4a72eec-ef58-4a1a-993a-fc0f457e0e30.png)
+### The OpenTracing Data Model
+![image](https://user-images.githubusercontent.com/10216111/227838392-6a4ab92c-bd26-4932-bbae-472be2af54f8.png)
+
 ### Trace
 Represents a transaction as it moves through a distributed system. It can be thought of as a directed acyclic graph of Spans.
 ### Span
@@ -55,7 +63,7 @@ Represents a logical unit of work that has a name, start time, and duration. Spa
 ### Trace context
 Trace information that accompanies the distributed transaction, including when it passes the service to service over the network or through a message bus. The context contains the trace identifier, span identifier, and any other data that the tracing system needs to propagate to the downstream service.
 
-![image](https://user-images.githubusercontent.com/10216111/227838163-3ed9ed09-e623-43d2-aac8-5ed8621b2d02.png)
+
 
 ## Elasticsearch APM
 ![image](https://user-images.githubusercontent.com/10216111/227828891-33bc1726-e6b1-4f52-9f3b-3a5127085d55.png)
@@ -64,7 +72,5 @@ They instrument your code and collect performance data and errors at runtime. Th
 
 ### APM Server
 Receives trace data from the agents and processes it to create a transaction trace. It also correlates trace data from different sources to create a complete view of a transaction as it passes through different services and components.
-
-## Visualization
 
 
