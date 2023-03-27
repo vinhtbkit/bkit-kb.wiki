@@ -2,7 +2,11 @@
 Source: https://www.elastic.co/blog/observability-with-the-elastic-stack
 ![image](https://user-images.githubusercontent.com/10216111/227838815-8ecddc47-151a-413f-a31d-ae6382c66a22.png)
 
-# ELK Stack explained
+## Logging
+## Monitoring
+## Tracing
+
+# ELK Stack Overview
 ## Logstash
 It is a data processing pipeline tool that collects, transforms, and enriches data from multiple sources and sends it to Elasticsearch or other destinations.
 
@@ -32,8 +36,6 @@ The ELK stack is highly customizable and can be tailored to meet the specific ne
 
 # Logging with ELK
 ![image](https://user-images.githubusercontent.com/10216111/227793664-c161925a-d597-48c3-93e2-cec5f5ddddfd.png)
-
-## Find logs
 
 
 # Monitoring with ELK
@@ -73,7 +75,6 @@ Represents a transaction as it moves through a distributed system. It can be tho
 Represents a logical unit of work that has a name, start time, and duration. Spans may be nested and ordered to model relationships. Spans accept key:value tags as well as fine-grained, time-stamped, structured logs attached to the particular span instance.
 ### Trace context
 Trace information that accompanies the distributed transaction, including when it passes the service to service over the network or through a message bus. The context contains the trace identifier, span identifier, and any other data that the tracing system needs to propagate to the downstream service.
-
 
 
 ## Elasticsearch APM
