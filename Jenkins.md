@@ -54,4 +54,109 @@ This setup leverage K8S environment to setup Jenkins pipeline smoothly
 ### Cons
 - Very complex to beginners
 
+# Pipelines
+- Structure your deployment into stages
+- Each stages contains many steps
+- Builds can be retried from a specific stage
+## Types of pipelines
+### Declarative pipelines
+- Using Pipeline DSL syntax
+```
+pipeline {
+    agent any  // This means the build can run on any available agent
 
+    tools {
+        // Define tools, for example:
+        // maven 'Maven 3.6.0'
+    }
+
+    environment {
+        // Define environment variables, for example:
+        // MY_ENV_VAR = 'Some Value'
+    }
+
+    stages {
+        stage('Build') {
+            steps {
+                // Define build steps, for example:
+                // sh 'make'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                // Define test steps, for example:
+                // sh 'make test'
+            }
+            post {
+                always {
+                    // Actions to perform after this stage, regardless of its completion status
+                    // For example, archiving test results
+                }
+                success {
+                    // Actions to perform only when the stage completes successfully
+                }
+                failure {
+                    // Actions to perform only when the stage fails
+                }
+            }
+        }
+
+        // You can define more stages as needed
+    }
+
+    post {
+        always {
+            // Actions to perform after all stages, regardless of their completion status
+        }
+        success {
+            // Actions to perform only when all stages complete successfully
+        }
+        failure {
+            // Actions to perform only when any stage fails
+        }
+    }
+}
+```
+### Scripted pipelines
+- Use Groovy scripting
+- Starts with a `node` block
+```
+node {
+    def myVar
+
+    stage('Checkout') {
+        checkout scm
+    }
+
+    stage('Build') {
+        myVar = 'Some value'
+        sh 'make'
+    }
+
+    stage('Test') {
+        if (someCondition) {
+            sh 'make test'
+        } else {
+            echo 'Skipping tests'
+        }
+    }
+}
+
+```
+## Pipeline best practices
+- Jenkinsfile should be managed with SCM
+- 
+
+# Integrations
+## SCM
+### Pull source code
+- To pull source code from a private repository, an SCM credentials should be setup in Jenkins web UI
+- Use the specified credentials to clone repository
+### Build triggers
+- For most SCM, there will be triggers for source code related events
+- Setup the SCM webhooks with the URL of Jenkins SCM hook
+
+## Notifications
+### Send build results via Slack
+- Authenticate Jenkins to Slack to allow Jenkins posting data 
