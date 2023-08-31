@@ -212,3 +212,6 @@ post {
     }
   }
 ```
+
+# A Sample Setup
+![image](https://github.com/sonyynosification/bkit-kb/assets/10216111/63feecb5-ba2f-47f5-a470-382e1e8aaa60)
