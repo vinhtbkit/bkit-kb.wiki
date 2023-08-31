@@ -26,6 +26,7 @@
 # Setting up Jenkins
 ## Naive approach
 This approach aims to setup Jenkins to work quickly
+
 ![image](https://github.com/sonyynosification/bkit-kb/assets/10216111/b53cc717-6e05-45fb-b2e7-61b91810a87f)
 
 - Master & Agent: use a server to run the Jenkins master. E.g: we run the Jenkins JAR on EC2 machine
@@ -41,7 +42,8 @@ This approach aims to setup Jenkins to work quickly
 
 ## A K8S based setup
 This setup leverage K8S environment to setup Jenkins pipeline smoothly
-![image](https://github.com/sonyynosification/bkit-kb/assets/10216111/90bf0588-ba55-4a64-8b87-3617dc516c75)
+
+![image](https://github.com/sonyynosification/bkit-kb/assets/10216111/02500d6b-0019-4972-b587-497a95410107)
 
 - Master: deploy to K8S using container or using Helm Chart
 - Agent: using `kubernetes` agent in *Jenkinsfile*. `kubernetes` agent will specify the container(s) of the pod, and create the deployment for Agent during build execution
