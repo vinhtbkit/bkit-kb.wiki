@@ -61,6 +61,10 @@ This setup leverage K8S environment to setup Jenkins pipeline smoothly
 - Each stages contains many steps
 - Builds can be retried from a specific stage
 ## Types of pipelines
+- Pipelines are often defined in `Jenkinsfile`
+- This file could be defined directly on the Jenkins Pipeline, but normally stored in SCM
+![image](https://github.com/sonyynosification/bkit-kb/assets/10216111/b59ebbce-694d-483d-a824-2dae19c805b7)
+
 ### Declarative pipelines
 - Using Pipeline DSL syntax
 ```
@@ -149,9 +153,7 @@ node {
 - Manual Build
 - Parameterized Build: we can define some input parameters, and they can be used as environment variables in pipeline script
 - Remote Build: cal `JENKINS_URL/job/PIPELINE_NAME/build?token=TOKEN_NAME` or `/buildWithParameters?token=TOKEN_NAME`
-## Pipeline best practices
-- Jenkinsfile should be managed with SCM
-- 
+
 
 # Integrations
 ## SCM
@@ -197,3 +199,14 @@ stage('Quality Gate Check') {
 ## Notifications
 ### Send build results via Slack
 - Authenticate Jenkins to Slack to allow Jenkins posting data 
+- Add notifications to `post` section so the notifications are always sent
+```
+post {
+    failure {
+      slackSend message: "Build Failure: ${env.JOB_NAME} ${env.BUILD_NUMBER} (${env.BUILD_URL})", color: 'danger'
+    }
+    success {
+      slackSend message: "Build Success: ${env.JOB_NAME} ${env.BUILD_NUMBER} (${env.BUILD_URL})", color: 'good'
+    }
+  }
+```
