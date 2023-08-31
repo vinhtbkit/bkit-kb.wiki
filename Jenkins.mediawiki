@@ -55,6 +55,8 @@ This setup leverage K8S environment to setup Jenkins pipeline smoothly
 - Very complex to beginners
 
 # Pipelines
+![image](https://github.com/sonyynosification/bkit-kb/assets/10216111/4c9022ef-6b1e-4be3-957c-71ceb21c1cdf)
+
 - Structure your deployment into stages
 - Each stages contains many steps
 - Builds can be retried from a specific stage
@@ -142,8 +144,11 @@ node {
         }
     }
 }
-
 ```
+## Builds
+- Manual Build
+- Parameterized Build: we can define some input parameters, and they can be used as environment variables in pipeline script
+- Remote Build: cal `JENKINS_URL/job/PIPELINE_NAME/build?token=TOKEN_NAME` or `/buildWithParameters?token=TOKEN_NAME`
 ## Pipeline best practices
 - Jenkinsfile should be managed with SCM
 - 
@@ -156,6 +161,38 @@ node {
 ### Build triggers
 - For most SCM, there will be triggers for source code related events
 - Setup the SCM webhooks with the URL of Jenkins SCM hook
+
+## Sonar
+### Push code inspection data to Sonar
+- A Sonar token should be registered as secret
+![image](https://github.com/sonyynosification/bkit-kb/assets/10216111/8fd6007b-9bf0-4c6a-babf-8f75ea25cd1b)
+
+- Inject the Sonar token during the build and test process
+```
+withSonarQubeEnv('dev') {
+  sh "mvn clean verify sonar:sonar -Pcoverage -Dsonar.projectKey=${SONAR_PROJECT_KEY} -Dsonar.projectName='$SONAR_PROJECT_NAME'"
+}
+``` 
+### Get quality result from Sonar
+- Provide Sonar with webhook URL of Jenkins (provided by Sonar plugin)
+![image](https://github.com/sonyynosification/bkit-kb/assets/10216111/c50974d4-c73a-4b48-8d90-1e28a1dfac8d)
+- Define a step to wait for Quality Gates
+```
+stage('Quality Gate Check') {
+      steps {
+          timeout(time: 10, unit: 'MINUTES') {
+              // Just in case something goes wrong, pipeline will be killed after a timeout
+              script {
+                def qg = waitForQualityGate() // Reuse taskId previously collected by withSonarQubeEnv
+                if (qg.status != 'OK') {
+                  error "Pipeline aborted due to quality gate failure: ${qg.status}"
+                }
+              }
+          }
+      }
+    }
+```
+
 
 ## Notifications
 ### Send build results via Slack
