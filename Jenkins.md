@@ -164,6 +164,8 @@ node {
 - For most SCM, there will be triggers for source code related events
 - Setup the SCM webhooks with the URL of Jenkins SCM hook
 
+![image](https://github.com/sonyynosification/bkit-kb/assets/10216111/d8224da3-4f8e-4d48-9d66-c027a87a30a2)
+
 ## Sonar
 ### Push code inspection data to Sonar
 - A Sonar token should be registered as secret
