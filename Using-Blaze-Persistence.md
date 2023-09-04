@@ -2,7 +2,20 @@
 
 # Setup
 ## Maven
-
+```xml
+    <dependency>
+      <groupId>com.blazebit</groupId>
+      <artifactId>blaze-persistence-integration-hibernate-6.2</artifactId>
+      <version>${blaze-persistence.version}</version>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.blazebit</groupId>
+      <artifactId>blaze-persistence-integration-spring-data-3.1</artifactId>
+      <version>${blaze-persistence.version}</version>
+      <scope>compile</scope>
+    </dependency>
+```
 # Usage Example
 ## Pagination and count in one query
 
