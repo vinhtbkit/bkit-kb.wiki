@@ -115,6 +115,8 @@ Query:
   }
 ```
 
+### Selection fetch
+
 ### Output
 The actual query looks like this
 ```sql
@@ -142,3 +144,9 @@ The actual query looks like this
     order by
         u1_0.id
 ```
+
+## Using CTE (Common Table Expressions)
+
+## Keyset Pagination
+
+## QueryDSL integration
