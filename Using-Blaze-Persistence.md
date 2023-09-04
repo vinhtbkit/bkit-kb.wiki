@@ -13,16 +13,15 @@ Given the following Database relationship
 title: Customer - Orders
 ---
 erDiagram
-    CUSTOMER ||--o{ ORDER : has
-    CUSTOMER {
-      string name
-      string id
+    USER ||--o{ POST : has
+    USER {
+      string email
+      string id PK
     }
 
-    ORDER {
-      string id
-      string customer_id
-      int price
+    POST {
+      string id PK
+      string name
     }
 ```
 
@@ -30,22 +29,75 @@ erDiagram
 ### Define Entities
 ```java
 @Entity
-class CustomerEntity {
+public class UserEntity {
   @Id
-  String id;
-  String name;
+  private String id;
+  private String email;
+
+  @OneToMany(mappedBy = "user")
+  private Set<PostEntity> posts;
 }
 
 @Entity
-class OrderEntity {
+public class PostEntity {
   @Id
-  String id;
-  @ManyToOne(fetch = LAZY)
-  String customerId;
-  Integer price;
+  private String id;
+  private String title;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  private UserEntity user;
 }
+
 ````
 
 ### Define EntityView
 - `EntityView`: read-only projections of entity
-- 
+
+```java
+@EntityView(UserEntity.class)
+public interface UserEntityView {
+  @IdMapping
+  String getId();
+  String getEmail();
+  Set<PostEntityView> getPosts();
+}
+
+@EntityView(PostEntity.class)
+public interface PostEntityView {
+  @IdMapping
+  String getId();
+  String getTitle();
+}
+```
+
+### Query
+First, need to enable it:
+```java
+@EnableEntityViews
+public class BlazeCteApplication {
+// more code
+
+  @Bean
+  @Scope(ConfigurableBeanFactory.SCOPE_SINGLETON)
+  @Lazy(false)
+  // inject the criteria builder factory which will be used along with the entity view manager
+  public EntityViewManager createEntityViewManager(CriteriaBuilderFactory cbf, EntityViewConfiguration entityViewConfiguration) {
+    return entityViewConfiguration.createEntityViewManager(cbf);
+  }
+}
+
+
+```
+
+Query:
+```java
+  private final EntityViewManager evm;
+
+  public Page<UserEntityView> findAll(String email, Pageable pageable) {
+    var res = evm.applySetting(EntityViewSetting.create(UserEntityView.class), cbf.create(em, UserEntity.class))
+        .orderByAsc("id") // Blaze requires at least one sort by "id" field
+        .pageBy(pageable.getPageNumber(), pageable.getPageSize(), "id") // "id" is used for grouping results 
+        .getResultList();
+    return new PageImpl<>(res, pageable, res.size());
+  }
+```
