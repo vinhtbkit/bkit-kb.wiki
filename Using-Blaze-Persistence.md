@@ -114,3 +114,31 @@ Query:
     return new PageImpl<>(res, pageable, res.size());
   }
 ```
+
+### Output
+The actual query looks like this
+```sql
+    select
+        u1_0.id,
+        u1_0.email,
+        p1_0.id,
+        p1_0.title,
+        (select
+            count(*) 
+        from
+            usr u2_0) 
+    from
+        usr u1_0 
+    left join
+        post p1_0 
+            on u1_0.id=p1_0.user_id 
+    where
+        u1_0.id in(select
+            u3_0.id 
+        from
+            usr u3_0 
+        order by
+            u3_0.id fetch first 3 rows only) 
+    order by
+        u1_0.id
+```
