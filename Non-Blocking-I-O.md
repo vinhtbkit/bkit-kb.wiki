@@ -29,6 +29,7 @@
 # Core components
 ![image](https://github.com/sonyynosification/bkit-kb/assets/10216111/3b5ff2ba-cc67-454b-9a20-4dd4ded58907)
 
+- Under the hood, NIO leverages much of the underlying OS to provide non-blocking capabilities
 ## Buffers
 - Data container for I/O operations
 - Types: `ByteBuffer`, `CharBuffer`, `IntBuffer` ...
@@ -72,3 +73,4 @@ SelectionKey key = channel.register(selector, SelectionKey.OP_READ);
 - select(long timeout): blocks until timeout
 - selectNow(): non-blocking
 
+# Non-blocking IO vs Asynchronous vs Reactive
