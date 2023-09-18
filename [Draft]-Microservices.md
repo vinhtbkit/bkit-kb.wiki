@@ -52,3 +52,22 @@ A microservice should be as big as your head
 - Big teams
 - SaaS applications: 247 operations, rolling changes are required
 - Orgs looking to provide services to customers over a variety of new channels
+
+# 2 - Modeling Microservices
+### Good service boundaries 
+- Information hiding
+```
+The connections between modules are the assumptions which the modules make about each other.
+```
+  - By keeping the number of assumptions small, it is easier to ensure that we can change one module without impacting others
+- Cohesion
+```
+The code that changes together, stays together
+```
+- Coupling: services should be loosely coupled
+  - Loosely coupled service: it should know as little as it needs to about the services with which it collaborates
+```
+A structure is stable if cohesion is strong and coupling is low
+```
+- There are no absolute best way to organize our code. We have to make the right balance between the ideas of `coupling` and `cohesion`
+
