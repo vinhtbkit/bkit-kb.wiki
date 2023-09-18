@@ -90,9 +90,55 @@ flowchart LR
   OrderProcessor -->|Sync blocking network call| Warehouse
 ```
 ### Pass-through coupling
-- Passing data to another service purely because this data is needed by some other downstream microservices
+Passing data to another service purely because this data is needed by some other downstream microservices
 ```mermaid
 flowchart LR
-  OrderProcessor -->|Shipping data| Warehouse
-  Warehouse -->|Shipping data| Shipping
+  OrderProcessor -->|Shipping manifest| Warehouse
+  Warehouse -->|Shipping manifest| Shipping
 ```
+- A change to data downstream can cause a significant upstream change
+- Potential solutions
+  - Bypass the intermediary -> Talking directly to the downstream service
+    - Increase domain coupling (`Order` needs to know `Shipping`)
+    - Increase logic complexity for `Order` which previously hidden by `Warehouse` (stocks have to be reserved in `Warehouse` before shipping - `Order` service now manages this)
+  - Hide downstream details: Order service takes shipping details as its contract, but the `Warehouse` takes care of building the shipping Manifest
+```mermaid
+---
+title: Bypassing intermediary
+---
+flowchart LR
+  Order -->|1 - reserve stock| Warehouse
+  Order -->|2 - shipping Manifest| Shipping
+  Order -->|3 - remove stock| Warehouse
+```
+
+```mermaid
+---
+title: Hiding details
+---
+flowchart LR
+  Order -->|order request| Warehouse
+  Warehouse -->|dispatch shipping Manifest| Shipping
+```
+
+### Common coupling
+- Making use of the same shared resources: database or filesystem
+```mermaid
+flowchart LR
+  Order -->|Set PLACED, PAID, COMPLETED status| OrderTable
+  Warehouse -->|Set PICKING, SHIPPED status| OrderTable
+```
+- Common coupling is *sometimes* OK, but often not
+- Potential solutions:
+ - Must ensure that a single microservice manages the order state
+ - Or create **little more** than a thin wrapper microservice for CRUD operations on database
+   - *A thin wrapper sign of weak cohesion and tighter coupling since the logic to manage data is spread elsewhere in the system instead of this service*
+
+### Content coupling
+- Upstream service reaches into the internals of a downstream service and changes its internal state. E.g: changing downstream service's DB
+- Different with common coupling: `Content Coupling` are **NOT** aware of sharing the common resources, while `Common Coupling` do
+
+## DDD 
+- Ubiquitous Language: 
+- Aggregate
+- Bounded Contexts
