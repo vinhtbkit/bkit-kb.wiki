@@ -72,3 +72,11 @@ A structure is stable if cohesion is strong and coupling is low
 ```
 - There are no absolute best way to organize our code. We have to make the right balance between the ideas of `coupling` and `cohesion`
 
+## Types of coupling
+### Domain coupling
+- When one service needs functionality of another service
+```mermaid
+flowchart LR
+  Order -->|reserve| Warehouse
+  Order -->|take payment| Payment
+```
