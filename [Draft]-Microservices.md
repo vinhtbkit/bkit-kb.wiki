@@ -142,3 +142,26 @@ flowchart LR
 - Ubiquitous Language: 
 - Aggregate
 - Bounded Contexts
+
+# Migrating from Monoliths
+## Decomposition Patterns
+### Strangler Fig Patterns
+- Wrapping an old system with the new system over time
+```mermaid
+flowchart TD
+  ExtService -->|request| Interceptor
+  Interceptor -->|calls not yet migrated| OldMonolith
+  Interceptor -->|calls migrated functions| NewMicroservices
+```
+
+### Parallel run
+- Running the same request against the old and new system for comparions
+### Feature toggle (feature flags)
+
+## Data Decomposition Concerns
+### Performance
+- Can not join from tables, but need to get from services
+- Increase overall latency
+### Data integrity
+### Transactions
+### Reporting database
