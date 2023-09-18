@@ -80,3 +80,19 @@ flowchart LR
   Order -->|reserve| Warehouse
   Order -->|take payment| Payment
 ```
+- This should be kept at minimum
+- Information hiding: Share only what you absolutely have to, and send only the absolute minimum amount of data you need
+### Temporal coupling
+- One microservice needs another microservice at the same time for the operation to be completed
+- Difficult to scale -> use some form of async communications like message broker
+```mermaid
+flowchart LR
+  OrderProcessor -->|Sync blocking network call| Warehouse
+```
+### Pass-through coupling
+- Passing data to another service purely because this data is needed by some other downstream microservices
+```mermaid
+flowchart LR
+  OrderProcessor -->|Shipping data| Warehouse
+  Warehouse -->|Shipping data| Shipping
+```
