@@ -56,10 +56,11 @@ A microservice should be as big as your head
 # 2 - Modeling Microservices
 ### Good service boundaries 
 - Information hiding
+  - By keeping the number of assumptions small, it is easier to ensure that we can change one module without impacting others
 ```
 The connections between modules are the assumptions which the modules make about each other.
 ```
-  - By keeping the number of assumptions small, it is easier to ensure that we can change one module without impacting others
+
 - Cohesion
 ```
 The code that changes together, stays together
