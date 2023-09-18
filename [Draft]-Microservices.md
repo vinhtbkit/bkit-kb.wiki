@@ -20,3 +20,13 @@
 - Testing
 - Latency
 - Data consistency
+
+### Not for
+- Brand new products or startups
+  - Things are going to change quickly -> changes to service boundaries
+- Organizations creating software that will be deployed and managed by their customers (don't have IT backgrounds)
+
+### Good for
+- Big teams
+- SaaS applications: 247 operations, rolling changes are required
+- Orgs looking to provide services to customers over a variety of new channels
