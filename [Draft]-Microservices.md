@@ -1,4 +1,26 @@
-# Why
+# Intro
+### Key concepts
+- Independent deployability
+- Modeled around a business domain
+- Owning their own states
+- Size
+```
+A microservice should be as big as your head
+```
+- Flexibility: allow solving any problems we might face: org, tech, scale, robustness...
+- Architecture and organization alignment
+
+
+### Advantages
+- Technology heterogeneity: using different techs inside each microservice -> pick the right tools for the job
+- Robustness: 
+  - Isolate the problematic service
+- Scaling
+- Ease of deployment:
+  - Minor changes should not require redeployment of whole system
+- Organizational alignment
+- Compose-ability
+
 
 ### Pain points
 - Dev experience
