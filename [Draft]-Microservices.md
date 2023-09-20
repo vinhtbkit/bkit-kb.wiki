@@ -242,3 +242,62 @@ flowchart LR
 - Complexity: handle request-response async
 - Ensure good monitoring and use correlation IDs
 
+# 5 - Implementing Microservice Communication
+## Looking for ideal technology
+### Considerations
+- Backward compatibility
+- Make interface explicit
+- Make service simple for consumers
+- Hide internal implementation detail
+
+### RPC
+- Making calls between services as local call
+- Requires a schema type: `SOAP` or `gRPC`
+- Java RMI: don't need service definitions but will need both using Java
+- Normally works with a `serialization` protocol. E.g: `protobuf` (gRPC)
+- Pros: 
+  - Ease of client code generation
+- Cons:
+  - Technology coupling: some RPC mechanism (like Java RMI) are tied to a specific platform
+  - Performance: still needs serialization, deserialization as well as connection time
+    - Needs special treatments or developers could use it in wrong way
+  - Redundancy: unused fields can't be safely removed
+- Do not abstract the RPC implementation too much.
+
+### REST
+- Most important thing to know: `resources`
+- The server creates different representations of a `Resource` on request
+- There are different styles of REST. See *Richardson Maturity Model*
+- REST doesn't talk about underlying protocols, although it is mostly used over HTTP
+- HTTP has some defined capabilities to play well with REST
+- HATEOAS (Hypermedia as the engine of application state)
+- Challenges:
+  - Generate client code. `OpenAPI` to the rescue
+  - Performance: HTTP overhead, HATEOAS styled APIs...
+- Good parts:
+  - Easily understood and integrated
+  - Large scales and effective caching requests 
+  - Great for synchronous request-response
+
+### GraphQL
+- Clients can define piece of information to query without calling multiple requests
+- Challenges
+  - Dynamic queries can cause performance issues which are hard to traced
+  - Client side caching or CDN caching is harder
+  - Write data not as good
+- Good for:
+  - User GUI
+  - External services
+- Alternatives: Backend for Frontend pattern
+
+### Message brokers
+- Tend to provide `queues` or `topics` or both
+  - Queues: typically point to point
+  - Topic: multiple subscribers to one topic and all receives the message. Sender unknown of the receiver
+- Topics are good for event-based, while queues are good for request-response
+- Guaranteed delivery: The broker ensures the message is delivered
+  - If downstream service is unavailable, broker holds the message
+  - Less responsibility for upstream service
+  - Have to trust the broker
+- Delivery order: not always guaranteed
+- Be sure to handle duplicated message
