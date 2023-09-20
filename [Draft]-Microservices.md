@@ -301,3 +301,44 @@ flowchart LR
   - Have to trust the broker
 - Delivery order: not always guaranteed
 - Be sure to handle duplicated message
+
+## Serialization formats
+### Textual
+- Readable
+- JSON: de facto choice
+  - Better size than XML
+- Avro: can send schema as part of the payload
+  - JSON is underlying format
+### Binary
+- Payload size choice
+- If time to read / write the payload is to be reduced
+- Protocol buffers: de facto choice
+
+## Avoid breaking changes
+### Expansion changes
+- Add new things to a microservice interface, don't remove old things
+### Tolerant reader
+ - Don't break if the consumers send more than expected
+### Right technology
+- Pick technologies that makes it easier to make backward compatible changes to the interface
+### Explicit interface
+- Be explicit about what a microservice exposes
+### Catch accidental breaking changes early
+- Contract testing
+
+## Manage breaking changes
+3 options
+### Lockstep deployment
+- Deploy the exposing microservices and consumers at the same time
+### Coexist
+- Run old and new versions microservices side by side
+- Good for canary release
+- Should only do it in short time
+### Emulate the old interface
+- Expose new interface and emulate old ones
+- needs to have version in API path
+
+## DRY issues
+### Sharing code via libraries
+- The use of sharing libraries can create coupling, and requires unnecessary redeployment
+- Have to keep in mind that multiple versions coexist at the same time
