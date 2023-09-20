@@ -1,4 +1,4 @@
-# Intro
+# 1 - Intro
 ### Key concepts
 - Independent deployability
 - Modeled around a business domain
@@ -143,7 +143,7 @@ flowchart LR
 - Aggregate
 - Bounded Contexts
 
-# Migrating from Monoliths
+# 3 - Migrating from Monoliths
 ## Decomposition Patterns
 ### Strangler Fig Patterns
 - Wrapping an old system with the new system over time
@@ -165,3 +165,80 @@ flowchart TD
 ### Data integrity
 ### Transactions
 ### Reporting database
+
+# 4 - Communication Styles
+## Synchronous blocking
+### Advantages
+- Readable code
+### Disadvantages
+- Temporal Coupling
+- Response get lost if the upstream service instance died
+- Easily affect performance with downstream or network latency
+### Usage
+- Simple architectures: length of the call chain is short
+
+## Asynchronous non-blocking
+### Advantages
+- No Temporal Coupling
+- Good for long processing
+### Disadvantages
+- Complexity
+- Range of choice
+
+## Common Data communication
+- A microservice puts data into a defined location, and another microservice make use of the data
+### Advantages
+- Simple
+### Disadvantages
+- Downstream services have to work in polling or periodically triggered jobs
+- Can not be used for low-latency situations
+- Introduce Common Coupling
+### Usage
+- When working with an old system where technology supports are limited, or changes are expensive
+- Sharing large volumes of data
+
+## Request - response
+### Synchronous implementation
+- Upstream service opens network connection with downstream service
+- Connection is kept until downstream service response
+- Downstream needs *NOT* to know about the caller, just send the response back
+### Asynchronous implementation
+- Downstream service needs to know where to route the response
+- The upstream service has to store the request states, so it knows how to handle the response
+
+### Notes
+- All forms of request - response should implement `timeout` mechanism
+### Usage
+- When result of a request is needed before further actions take place
+- When some sorts of compensating system should be carried out (retry) if the request didn't work
+
+## Event-Driven Communication
+- A microservice emits an event that may or may be not received by other microservices
+- Reduce coupling
+```mermaid
+flowchart LR
+  Warehouse -.-> Order_Status_Topic
+  Order_Status_Topic -.-> Notifications & Inventory
+```
+### Implementation
+- Message brokers
+- Use HTTP. E.g: Atom
+
+## Event details
+### Just an ID events
+- Contains only the ID of the entity
+- E.g: notification service only needs to know the ID of new customer to send registration emails
+- Cons:
+  - Add Domain Coupling: notification service needs more customer details ( email) -> will need to call Customer service
+  - Emitting service may get lots of *callback* requests from downstream services
+### Fully detailed events
+- Pros:
+  - Receiver doesn't need to know about other microservices
+  - Good for auditing or reconstitute an entity
+- Cons:
+  - Size limitation for message brokers
+
+## Consideration
+- Complexity: handle request-response async
+- Ensure good monitoring and use correlation IDs
+
