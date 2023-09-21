@@ -368,15 +368,79 @@ flowchart TD
 
 ## Service meshes
 - Common functionalities are pushed into the mesh
-- Including: mTLS, correlation IDs, service discovery, load balancing...
+- Including: timeout, mTLS, correlation IDs, service discovery, load balancing...
 ```mermaid
 flowchart TD
   Service_Mesh_CP -.-> Mesh_Proxy_1 & Mesh_Proxy_2
-  Mesh_Proxy_1 -->|Remote Network Call| Mesh_Proxy_2
   subgraph Local_Machine1
   Order_Processor --> Mesh_Proxy_1
   end
   subgraph Local_Machine2
   Mesh_Proxy_2 --> Payment
   end
+  Mesh_Proxy_1 -->|Remote Network Call| Mesh_Proxy_2
 ```
+
+# 6 - Workflow
+## Database Transactions
+- ACID Transactions
+
+### Distributed Transactions - 2 Phase Commits (2PC)
+- Voting phase: central coordinator confirms with all workers to see if changes can be made
+- Commit phase
+```mermaid
+flowchart TD
+  Coordinator -->|1.Update row 1?| WorkerA
+  WorkerA -->|2. Yes| Coordinator
+  Coordinator -->|1. Delete row 2?| WorkerB
+  WorkerB -->|2. Yes| Coordinator
+  subgraph Customer
+  WorkerA --> CustomerDB
+  end
+  subgraph Enrollments
+  WorkerB --> EnrollmentsDB
+  end
+  
+```
+
+- Usually implemented by locking
+- The more participants, the more latency the system, and more issues 
+- **JUST SAY NO** to Distributed Transactions
+
+### Sagas
+![image](https://github.com/sonyynosification/bkit-kb/assets/10216111/2d0a3daa-3903-4eed-9084-89062f223c7f)
+
+- Recover from **business failure** (Insufficient Funds), not **technical failures** (Internal Error)
+- Failure modes:
+  - Backward recovery: define compensating actions to rollback committed transactions
+  - Forward recovery: pickup the failure and keep processing
+- Compensating transaction: an operation that undoes a committed transaction
+  - Not working as database rollback
+  - This is `semantic rollback`, as we can't cleanly revert a transaction
+  - Rollback information is appropriate to persist in the system
+- Reordering workflow steps to reduce rollbacks
+- Orchestrated sagas: using a central coordinator (or orchestrator)
+   - Higher domain coupling
+   - Orchestrator takes out logics that belongs to downstream services
+   - Good when one team owns implementation of the entire saga
+```mermaid
+---
+title: Orchestrated sagas
+---
+flowchart LR
+  Orchestrator -->|1. Reserve Stock| Warehouse
+  Orchestrator -->|2. Take payment| Payment
+  Orchestrator -->|3. Award points| Loyalty
+  Orchestrator -->|4. Send package| Warehouse
+```
+
+- Choreoraphed sagas
+  - 
+
+# 7 - Build
+## CI
+## Repository model
+
+# 8 - Deployment
+
+# 9 - Testing
