@@ -342,3 +342,41 @@ flowchart LR
 ### Sharing code via libraries
 - The use of sharing libraries can create coupling, and requires unnecessary redeployment
 - Have to keep in mind that multiple versions coexist at the same time
+
+## Service Discovery
+### DNS
+- Using domains to point to IP address
+- DNS entries are cached (TTL) -> Using a load balancer
+```mermaid
+flowchart TD
+  Client --> LoadBalancer
+  LoadBalancer --> Inventory_Instance1 & Inventory_Instance2
+```
+
+### Dynamic Service Registries
+- Service registers itself with central registry
+
+## API Gateways
+- Focus on north-south traffics
+- Mapping requests from ext parties to internal services
+- Act as a reverse proxy
+- May also implements features like API keys, logging, rate limiting, external customer portals
+- Bad use cases:
+  - Call aggregation
+  - Protocol rewriting
+  - Intermediary for east-west calls (internal services call)
+
+## Service meshes
+- Common functionalities are pushed into the mesh
+- Including: mTLS, correlation IDs, service discovery, load balancing...
+```mermaid
+flowchart TD
+  Service_Mesh_CP -.-> Mesh_Proxy_1 & Mesh_Proxy_2
+  Mesh_Proxy_1 -->|Remote Network Call| Mesh_Proxy_2
+  subgraph Local_Machine1
+  Order_Processor --> Mesh_Proxy_1
+  end
+  subgraph Local_Machine2
+  Mesh_Proxy_2 --> Payment
+  end
+```
