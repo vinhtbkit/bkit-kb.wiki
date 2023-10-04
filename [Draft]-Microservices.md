@@ -438,9 +438,51 @@ flowchart LR
   - 
 
 # 7 - Build
+*Currently omitted for more important parts*
 ## CI
 ## Repository model
 
 # 8 - Deployment
+*Currently omitted for more important parts*
 
 # 9 - Testing
+*Currently omitted for more important parts*
+
+# 10 - Monitoring to Observability
+## Building blocks for Observability
+### Log aggregation:
+- **Prerequisite for building a microservice**
+- Retrieving logs on machine and make them available centrally
+- Processes logs to local filesystem
+- A local daemon process periodically collects and forward this log to some sorts of store
+```mermaid
+flowchart LR
+  subgraph Host
+  MicroserviceInstance -->|Log to local filesystem| Logs
+  Logs --> Log-forwarding_Daemon
+  end
+  Log-forwarding_Daemon -->|Periodically| Log_Aggregation_Tool
+  Operators --> Log_Aggregation_Tool
+```
+
+**Common Format**
+- Date, time, microservice name, log level... in *CONSISTENT* places in each log
+- Logs format should be done by microservice, not by log forwarder (to avoid performance issue)
+- Must have correlation IDs
+- Timing not really guaranteed to be in correct order due to differences of time in each microservice
+  - Using `logical clock` or distributed tracing to address the issue
+
+**Concerns**:
+- Using `Elasticsearch` cautiously, when you want to make sure your logs shouldn't be lost
+  - There should be a re-index mechanism
+- Sizes of logs, performance, scalability
+  - Pick the right log aggregator
+- Restrict access to logs
+  - Do not log certain types of information
+
+- Metrics aggregation: capturing raw numbers from our microservices and infrastructure for capacity planning, scaling...
+- Distributed tracing: tracking a flow of calls across multiple microservice boundaries
+- Are you doing OK?: checking error budgets, SLA,... to see if our microservice meets customer's need
+- Alerting
+- Semantic monitoring
+- Testing in production
