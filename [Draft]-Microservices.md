@@ -480,9 +480,51 @@ flowchart LR
 - Restrict access to logs
   - Do not log certain types of information
 
-- Metrics aggregation: capturing raw numbers from our microservices and infrastructure for capacity planning, scaling...
-- Distributed tracing: tracking a flow of calls across multiple microservice boundaries
-- Are you doing OK?: checking error budgets, SLA,... to see if our microservice meets customer's need
+### Metrics aggregation
+- Collect system metrics for prediction on system health, scaling, capacity planning...
+- These metrics could be stored and reports at different resolution (e.g: sampling rates...)
+
+**Cardinality**
+- The number of fields can be easily queried in a given data point
+- The more potential fields we want to query of our data, the higher the cardinality we need to support
+- Bear in minds if system can support high-cardinality data
+
+**Tools**
+- Prometheus, Graphite
+- Honeycomb, Lightstep
+
+### Distributed Tracing
+
+![image](https://github.com/sonyynosification/bkit-kb/assets/10216111/807e9718-aec6-41f3-aaf8-8cda0c535d30)
+
+**Implementation**
+- Capture span information (supported for standard API like OpenTracing or OpenTelemetry API)
+- Send span information to collector
+  - Either send directly from service or using a forwarding agent.
+  - Using an agent allows more advanced capabilities like changing sampling or adding tags, or buffer information
+- Have a collector receive this information
+
+**Tools**
+- Jaeger (Open source)
+- Honeycomb, Lightstep
+- Something should support the `OpenTelemetry API`
+
+### Are we doing OK?
+- How well are we or the systems doing
+- SLA (Service Level Agreement)
+  - An agreement between people building and using the system
+  - Describe user expectation and what happens if this level of behavior is not reached
+- SLOs (Service Level Objectives)
+  - Define what the team sign up to provide
+  - Also describes goals not described in SLAs
+- SLI (Service Level Indicators)
+  - Measures of something our software does. E.g: response time of a process...
+- Error Budgets
+  - How much error is acceptable in a system
+  - Encouraging trying of new things or changes
+
+### Alerting
+
 - Alerting
 - Semantic monitoring
 - Testing in production
