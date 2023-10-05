@@ -527,3 +527,18 @@ flowchart LR
 - Alerting
 - Semantic monitoring
 - Testing in production
+
+### Testing in production
+- Synthetic Transaction: making fake user behavior into production system
+  - Using end-to-end tests of service or even whole system
+  - Take care of user data or side effects
+- A/B testing: deploying 2 different versions of the same functionality
+  - Deciding on how something should be done
+- Canary release: enable the new functionalities for a small number of users
+  - Revert the changes when needed
+- Parallel run: execute 2 different implementations of the same function side by side
+  - Results can be compared
+- Smoke tests: simple or making synthetic test transactions after system is deployed, but before it is release
+- Chaos engineering: injection of faults into production system to see if it can handle these expected issues
+
+ 
