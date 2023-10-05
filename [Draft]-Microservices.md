@@ -318,7 +318,7 @@ flowchart LR
 - Expansion changes
   - Add new things to a microservice interface, don't remove old things
 - Tolerant reader
- - Don't break if the consumers send more than expected
+  - Don't break if the consumers send more than expected
 - Right technology
   - Pick technologies that makes it easier to make backward compatible changes to the interface
 - Explicit interface
