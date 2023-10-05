@@ -524,10 +524,6 @@ flowchart LR
 
 ### Alerting
 
-- Alerting
-- Semantic monitoring
-- Testing in production
-
 ### Testing in production
 - Synthetic Transaction: making fake user behavior into production system
   - Using end-to-end tests of service or even whole system
