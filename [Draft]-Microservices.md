@@ -537,4 +537,26 @@ flowchart LR
 - Smoke tests: simple or making synthetic test transactions after system is deployed, but before it is release
 - Chaos engineering: injection of faults into production system to see if it can handle these expected issues
 
- 
+# 11 - Security
+
+# 12 - Resiliency
+### Concepts
+- Robustness: ability to absorb expected perturbation
+  - Things like network/hard drive failure, service unavailable...
+  - Requires prior knowledge to failures
+  - Can introduce a new layer of complexity and potentially sources of new issues
+- Rebound: ability to recover after a traumatic event 
+  - Requires preparing for these situations in advance
+- Graceful extensibility: how well we deal with a situation that is unexpected
+- Sustained adaptability: ability to continually adapt to changing environments, stakeholders and demands
+
+```
+Failures are something likely happens so we must prepare in advance, not only to prevent but also how we handle it
+```
+
+### Defining limits
+- Response time/latency: how long should operations take when having number of concurrent users
+- Availability: acceptable downtime
+- Durability of data: how much data loss is acceptable, how long should data be kept for
+- Should be defined together with SLA/SLOs
+
