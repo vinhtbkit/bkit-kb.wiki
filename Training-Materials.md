@@ -14,6 +14,10 @@ This section provides an overview of the essential content that a trainee should
 - modifier: static, private, public, protected, default, final
 - Collections framework
 - Streams, Optional, Functional interfaces
+- Date/Time
+  - Java 8 DateTime library
+  - Zoned, Offset, Instant,  Period, Duration, Clock
+  - Date Time formatting
 - Blocking I/O: InputStream, OutputStream,Socket...
 - Multi-threading
   - Thread, Runnable, Callable
@@ -50,6 +54,16 @@ This section provides an overview of the essential content that a trainee should
 - Virtual Thread
 
 ## Maven
+- Basic:
+  - pom.xml
+  - Blocks: parent, properties, dependency, dependencyManagement, plugins
+- Maven Lifecycle
+  - Phase, goal
+- Repository, mirrors
+- Maven archetype
+- Maven plugins
+- Maven wrapper
+- mvnd
 
 ## Database
 
@@ -75,7 +89,19 @@ Topics:
 
 ### Spring Boot
 
+### Spring Configuration
+- Configuration
+- ConfigurationProperties
+  - Validating configuration properties on startup
+- Externalized configuration
+  - Relaxed Bindings
+
+
 ### Spring Data JPA
+
+### Caching
+
+### Spring Actuator
 
 ### Spring Security
 - Authentication and authorization basics
