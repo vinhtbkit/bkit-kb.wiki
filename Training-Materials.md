@@ -1,4 +1,8 @@
-# Java
+
+# Training contents
+This section provides an overview of the essential content that a trainee should grasp and comprehend.
+
+## Java
 
 ### Java Core
 
@@ -6,9 +10,9 @@
 
 ### Unit tests
 
-# Maven
+## Maven
 
-# Database
+## Database
 
 ### Transactions
 - ACID and database transactions: https://vladmihalcea.com/a-beginners-guide-to-acid-and-database-transactions/
@@ -17,7 +21,7 @@
 
 ### Hibernate
 
-# Spring
+## Spring
 
 ### Spring Security
 
@@ -26,6 +30,8 @@
 ### Integration tests
 
 # Training assignments
+Within this section, you will discover assignments related to the previous training topics. These assignments provide you with an opportunity to apply your knowledge and reinforce your coding skills.
+
 ### Money transferring system
 - Required knowledge: Java, Spring, Database, JPA
 - Overview: Setup Spring Boot (without security) + JPA + Postgres DB to build RESTFul API to transfer money from account A to account B.
