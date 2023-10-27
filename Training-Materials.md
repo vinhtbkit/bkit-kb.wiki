@@ -5,23 +5,37 @@ This section provides an overview of the essential content that a trainee should
 ## Java
 
 ### Java Core
+- Overview:
+  - Java, JDK, JRE
+  - Java CLI: javac, classpath, arguments, setting up environments
 - Basic syntax
 - Data types
 - Class, Interface, Enum, Record
 - modifier: static, private, public, protected, default, final
 - Collections framework
 - Streams, Optional, Functional interfaces
-- Blocking I/O: InputStream, OutputStream,...
+- Blocking I/O: InputStream, OutputStream,Socket...
 - Multi-threading
   - Thread, Runnable, Callable
   - ExecutorService
   - Future, CompletableFuture
 - Annotation
   - Annotation processing
+- Working with process, environments
 
 ### Logging
+- Log4j 2
+- Logback
+- Sl4j
+- java.util.logging
+- Log Appenders, Log level
+- Log format
 
 ### Unit tests
+- JUnit 4, JUnit 5
+- Assertions
+- Mocking with Mockito
+- TestSuite, Tags
 
 ### Thread-safety
 - Synchronized, volatile, ThreadLocal
@@ -55,13 +69,32 @@ Topics:
 
 ## Spring
 
+### Spring Core
+
+### Spring AOP
+
+### Spring Boot
+
+### Spring Data JPA
+
 ### Spring Security
+- Authentication and authorization basics
+- Authentication method: basic, OAuth,...
+  - OAuth authorization flows
+  - OAuth models
+- Filters, Security Filter Chain, Security Context
+- Tokens: access tokens, refresh tokens, ID tokens. JWT, opaque tokens,...
+- CORS, CSRF
+- Authorization: PreAuthorize, hasRole, hasPermission
+- Third party integration: Keycloak, Firebase Authentication,...
 
 ### Unit tests
 
 ### Integration tests
 
 ## Microservices
+
+## Messaging systems
 
 # Training assignments
 Within this section, you will discover assignments related to the previous training topics. These assignments provide you with an opportunity to apply your knowledge and reinforce your coding skills.
