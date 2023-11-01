@@ -1,3 +1,13 @@
+# Training targets
+Each of the training content should qualify the following targets
+### Goals
+- The content should clearly specify what learners are expected to achieve by the end of the training
+- Label each content with `REQUIRED` or `OPTIONAL` tag
+### Assessment
+- Participants will be assessed through quizzes, assignments, and a final project. 
+- 
+### Duration
+- The training is expected to last in <Duration>, including both theoretical learning and doing hands-on exercises. 
 
 # Training contents
 This section provides an overview of the essential content that a trainee should grasp and comprehend.
