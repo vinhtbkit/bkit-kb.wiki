@@ -36,6 +36,6 @@ Requirement in this training:
 - Using Spring AOP to re-try a method when an exception is thrown in 3 times, if the exception still is thrown in the 4th time, return a default value instead.
 
 # Duration
-- 3~5 days
+- 2~4 days
 
 
