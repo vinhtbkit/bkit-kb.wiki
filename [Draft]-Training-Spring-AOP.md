@@ -32,7 +32,7 @@ Requirement in this training:
 **General knowledge about AspectJ to distinguish with Spring AOP** **`REQUIRED`**
 
 # Quizzes
-- Can I advise a final, private or static method by Spring AOP? Why? How?
+- Can I advise a final, private, protected or static method by Spring AOP? Why? How?
 - Can I advise an object that is outside the Spring IoC? Why? How?
 
 # Assignments
