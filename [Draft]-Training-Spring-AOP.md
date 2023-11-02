@@ -14,6 +14,10 @@ Requirement in this training:
 - How many advice types that the Spring AOP have and their responsibilities?
 
 [**Apply the Spring AOP by using @Aspect**J annotation style](https://docs.spring.io/spring-framework/reference/core/aop/ataspectj.html) **`REQUIRED`**
+
+[**Pointcut Designators**](https://docs.spring.io/spring-framework/reference/core/aop/ataspectj/pointcuts.html#aop-pointcuts-designators)
+  
+- At least understand how to use: `execution`, `args`, `@annotation` **`REQUIRED`**
   
 [**Using the Spring AOP by using Schema-based AOP Support**](https://docs.spring.io/spring-framework/reference/core/aop/schema.html) `OPTIONAL`
   
