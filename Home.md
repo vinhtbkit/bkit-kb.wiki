@@ -1,2 +1,2 @@
 See training materials:
-- https://github.com/sonyynosification/bkit-kb/wiki/Training-Materials
+- Internet: https://github.com/vinhtbkit/bkit-kb/wiki/Training-Guidelines-%E2%80%90-Internet
