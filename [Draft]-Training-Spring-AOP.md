@@ -58,6 +58,12 @@ Spring AOP is a feature of the Spring Framework that allows developers to define
 - Does Spring AOP work when the method is invoked by another method in the same class? (internal calling) Explain.
 
 # Assignments
-- Using Spring AOP to write a cut-crossing concern to calculate the executed time of all functions in a specific package.
-- Using Spring AOP to re-try a method when an exception is thrown in 3 times, if the exception still is thrown in the 4th time, return a default value instead.
-
+- Requires:
+> - Using Spring Boot, Spring AOP (using AspectJ annotation style)
+- Exercise:
+  
+Assume that we have a rest controller that manages the products in your application:
+- The controller should manage the CRUD of the products. (Ex: get a product, get products, create a product, update a product, delete a product)
+- Write your own simple Controller Advice (Advice handling all exceptions thrown by the product controller). Example: when the product is not found throw a 404 error with a description. 
+- The CRD endpoints (like creating a product, updating a product, or deleting a product) only allow the IP addresses in the whitelist (defined by yourself) to execute. (Using Spring AOP to handle this cross-cutting concern).
+- We want to trace the time execution of these endpoints in debug mode.
