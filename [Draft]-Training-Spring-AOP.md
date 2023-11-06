@@ -32,12 +32,16 @@ Requirement in this training:
 **General knowledge about AspectJ to distinguish with Spring AOP** **`REQUIRED`**
 
 # Quizzes
-- Can I advise a final, private, protected or static method by Spring AOP? Why? How?
+- Can I advise a final, private, protected, or static method by Spring AOP? Why? How?
 - Can I advise an object that is outside the Spring IoC? Why? How?
+- Does Spring AOP work when the method is invoked by another method in the same class? (internal calling) Explain.
 
 # Assignments
 - Using Spring AOP to write a cut-crossing concern to calculate the executed time of all functions in a specific package.
 - Using Spring AOP to re-try a method when an exception is thrown in 3 times, if the exception still is thrown in the 4th time, return a default value instead.
+
+# Related docs
+- JDK proxy: https://docs.oracle.com/javase/8/docs/technotes/guides/reflection/proxy.html 
 
 # Duration
 - 2~4 days
