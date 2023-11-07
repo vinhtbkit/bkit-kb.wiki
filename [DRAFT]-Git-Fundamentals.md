@@ -31,6 +31,9 @@ Trainees are free to select any SCM to practice with this training: Github, Gitl
 - Undo changes, revert a mistake
 - Basic commands: clone, fetch, checkout, commit, log, reset, add, branch, merge, push, pull, remote, stash
 
+**References**:
+- [[git-scm] Book](https://git-scm.com/book/en/v2)
+
 ### Git flows
 `REQUIRED`   
 - Gitflow workflows
