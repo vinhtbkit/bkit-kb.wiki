@@ -1,14 +1,14 @@
-OOP (Object-Oriented Programming) also know as OOPs (Object-Oriented Programming System).  
-In Java programming the OOP is an important concept.  
-Object-oriented programming aims to implement real-world entities like inheritance, hiding, polymorphism etc. in programming. The main aim of OOP is to bind together the data and the functions that operate on them so that no other part of the code can access this data except that function. 
+OOP (Object-Oriented Programming) is also known as OOPs (Object-Oriented Programming System).  
+In Java programming, the OOP is an important concept.  
+Object-oriented programming aims to implement real-world entities like inheritance, hiding, polymorphism, etc. in programming. The main aim of OOP is to bind together the data and the functions that operate on them so that no other part of the code can access this data except that function. 
 
-**Target**: the trainee will understand the OOP in Java and can applying to convert the real-world object to a class in Java.  
-**Expected** Duration: maximum 20 hours of training and working on exercises.
+**Target**: the trainee will understand the OOP in Java and can apply it to convert the real-world object to a class in Java.  
+**Expected** Duration: maximum 24 hours of training and working on exercises.
 
 ### Qualification criteria:
 - The trainee must understand the OOP concepts in Java: Class, Object, Inheritance, Polymorphism, Abstraction, Encapsulation.  
 - Knowledge about the pillars of OOPs. 
-- Modifers in Java and their scopes.
+- Modifiers in Java and their scopes.
 
 ------
 
@@ -91,14 +91,14 @@ Encapsulation **`REQUIRED`**:
 - https://www.w3schools.com/java/java_encapsulation.asp
 
 ## Quizzes:
-- What are pillars in OOP concept? Explain meaning for each pillar.
+- What are the pillars of the OOP concept? Explain the meaning of each pillar.
 - Why Do We Need Java Inheritance? And How to Use Inheritance in Java?
-- Why Do We Need Java Abstraction? Distingush Encapsulation vs Abstraction. Difference between Interface class vs Abstract class in Java.
+- Why Do We Need Java Abstraction? Distinguish Encapsulation vs Abstraction. Difference between Interface class vs Abstract class in Java.
 - What are method overloading and method override? Differences.
-- How many constructor A class can has?
-- If we do not define a modifier for a method, attribute,... What is a default? And it's scopes?
+- How many constructors A class can have?
+- If we do not define a modifier for a method, attribute,... What is a default? And its scopes?
 - Why Java not is a purely object-oriented language?
-- Could you explain the diference between OOP and POP (Procedural Oriented Programming) and Object-based programming? 
+- Could you explain the difference between OOP and POP (Procedural Oriented Programming) and Object-based programming? 
 
 ## Assignments:
 Requires:
