@@ -61,7 +61,7 @@ Spring AOP is a feature of the Spring Framework that allows developers to define
 **Overview**  
 - Using Spring Boot, Spring AOP (using AspectJ annotation style)
 
-**Requirement Details**:
+**Requirement Details**:  
 Assume that we have a REST controller that manages the products in your application:
 - The controller should manage the CRUD of the products. (Ex: get a product, get products, create a product, update a product, delete a product)
 - Write your own simple Controller Advice (Advice handling all exceptions thrown by the product controller). Example: when the product is not found throw a 404 error with a description. 
