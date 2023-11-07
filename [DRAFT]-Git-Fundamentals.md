@@ -32,6 +32,7 @@ Trainees are free to select any SCM to practice with this training: Github, Gitl
 - Basic commands: clone, fetch, checkout, commit, log, reset, add, branch, merge, push, pull, remote, stash
 
 ### Git flows
+`REQUIRED`   
 - Gitflow workflows
   - Branching model
   - Pull requests
@@ -42,9 +43,12 @@ Trainees are free to select any SCM to practice with this training: Github, Gitl
 
 
 ### Git in-depth
+`REQUIRED`  
 - Forking
 - Rebasing
 - Cherry pick
+
+`OPTIONAL`
 - Blame
 - Bisect
 - Submodules
