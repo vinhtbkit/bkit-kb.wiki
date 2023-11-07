@@ -13,16 +13,15 @@
 - Linux basic commands:
   - Essentials: pwd, cd, mkdir, mv, cp, ls, rm, cat, touch, echo, man, chmod, grep
   - Using piping
-  - Transforming: sort, head, tail, find, locate
+  - Searching: sort, head, tail, find, locate
   - ps, netstat, ip (ifconfig), df, du, dd
 - Symlink
 
 `OPTIONAL`
 - Users and groups
 - awk, sed
-- Linux 
 - Using package manager for your system
-- 
+- systemctl / service manager
 
 ### Using an editor
 - Using vi/vim
