@@ -99,11 +99,55 @@ Encapsulation **`REQUIRED`**:
 - If we do not define a modifier for a method, attribute,... What is a default? And its scopes?
 - Why Java not is a purely object-oriented language?
 - Could you explain the difference between OOP and POP (Procedural Oriented Programming) and Object-based programming? 
+- What is the purpose of `getters` and `setters` in a class?
 
 ## Assignments:
-Requires:
-> Knowledge about OOPs in Java
-Exercise:
+**Requires**:
+> Knowledge about OOPs in Java, Java Syntax
+  
+**Exercise**:  
+We have three shapes: Circle, Rectangle, and Square.  
+Know that 3 shapes need to have general information below:  
+- color
+- is filled or not
+  
+The purpose here is we want to calculate the area and perimeter, and show the information about the color, filled,... of each shape.  
+As we know to calculate the area and perimeter for:
+- Circle: we need a radius
+- Rectangle: we need a width and height
+- Square: we need a side
+
+Requirements:
+- You must select the type for each attribute by yourself.
+- Create a superclass `Shape` and its subclasses `Circle`, `Rectangle`, and `Square`.
+- Shape is an abstract class containing 3 abstract methods: getArea(), getPerimeter(), and toString() (this function will show the information for each shape), where its subclasses must provide its implementation, and 2 general attributes like the above color and filled.
+- The color and filled attribute should make sense to each other. Ex: filled should be true when color is set, if color is null filled should be false.
+- Each subclass should have its individual attributes and can access the general attributes from the superclass (in case here is the `Shape` class).
+- Write 2 constructors for each class: an empty constructor and a full attribute constructor, and write the getter and setter for each attribute.
+- Write the implementation of calculating the area, and perimeter, and show the information for each subclass.
+- Then write some tests by yourself to check the working of these classes:
+> Example: 
+```java
+Shape s1 = new Circle(3.5, "red", false);  
+System.out.println(s1);                    
+System.out.println(s1.getArea());          
+System.out.println(s1.getPerimeter());     
+System.out.println(s1.getColor());
+System.out.println(s1.isFilled()); // expect should be true
+System.out.println(s1.toString()); // Example format: "Circle: {color: red, filled: true, radius: 3.5}"
+   
+Circle c1 = (Circle) s1; // cast to Circle                  
+System.out.println(c1);
+System.out.println(c1.getArea());
+System.out.println(c1.getPerimeter());
+System.out.println(c1.getColor());
+System.out.println(c1.isFilled());
+System.out.println(c1.getRadius());
+
+// Question:
+Shape s2 = (Shape) c1; // Can I cast a circle to a Shape? Why? 
+```
+
 
 
 
