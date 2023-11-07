@@ -66,4 +66,4 @@ Assume that we have a rest controller that manages the products in your applicat
 - The controller should manage the CRUD of the products. (Ex: get a product, get products, create a product, update a product, delete a product)
 - Write your own simple Controller Advice (Advice handling all exceptions thrown by the product controller). Example: when the product is not found throw a 404 error with a description. 
 - The CRD endpoints (like creating a product, updating a product, or deleting a product) only allow the IP addresses in the whitelist (defined by yourself) to execute. (Using Spring AOP to handle this cross-cutting concern).
-- We want to trace the time execution of these endpoints in debug mode.
+- Create an aspect that can help the developer check the time execution of all product endpoints when the log level is DEBUG.
