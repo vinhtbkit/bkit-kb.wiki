@@ -1,6 +1,12 @@
-See training materials:
+### Roadmap
+https://roadmap.sh/r?id=654314504352f418f808a645
+
+
+### Training materials:
 - [Internet](https://github.com/vinhtbkit/bkit-kb/wiki/Training-Guidelines-%E2%80%90-Internet)
-- [Linux Fundamentals]()
-- [Git]()
-- [Spring AOP](https://github.com/vinhtbkit/bkit-kb/wiki/Training-Guide-%E2%80%90-Spring-AOP)
-- [OOP in Java](https://github.com/vinhtbkit/bkit-kb/wiki/%5BDraft%5D-Training-Guide-%E2%80%90-OOP-in-Java)
+- [Linux Fundamentals](https://github.com/vinhtbkit/bkit-kb/wiki/%5BDRAFT%5D-Linux-Fundamentals)
+- [Git](https://github.com/vinhtbkit/bkit-kb/wiki/%5BDRAFT%5D-Git-Fundamentals)
+- Java:
+  - [OOP in Java](https://github.com/vinhtbkit/bkit-kb/wiki/%5BDraft%5D-Training-Guide-%E2%80%90-OOP-in-Java)
+- Spring
+  - [Spring AOP](https://github.com/vinhtbkit/bkit-kb/wiki/Training-Guide-%E2%80%90-Spring-AOP)
