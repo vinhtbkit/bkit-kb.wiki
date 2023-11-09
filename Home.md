@@ -8,5 +8,6 @@ https://roadmap.sh/r?id=654314504352f418f808a645
 - [Git](https://github.com/vinhtbkit/bkit-kb/wiki/%5BDRAFT%5D-Git-Fundamentals)
 - Java:
   - [OOP in Java](https://github.com/vinhtbkit/bkit-kb/wiki/%5BDraft%5D-Training-Guide-%E2%80%90-OOP-in-Java)
+  - [Java Exception](https://github.com/vinhtbkit/bkit-kb/wiki/%5BDraft%5D-Training-Guide-%E2%80%90-Java-Exception)
 - Spring
   - [Spring AOP](https://github.com/vinhtbkit/bkit-kb/wiki/Training-Guide-%E2%80%90-Spring-AOP)
