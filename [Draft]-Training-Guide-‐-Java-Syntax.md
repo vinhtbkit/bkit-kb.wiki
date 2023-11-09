@@ -74,7 +74,7 @@ Operators in Java **`REQUIRED`**:
 
 ## Assignments:
 **Requires**:
-> Java Syntax, Using command line to compile and run a Java file.
+> Java 11 or higher, Using the command line to compile and run a Java file.
   
 **Exercise**:  
 
