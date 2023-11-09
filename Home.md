@@ -7,6 +7,7 @@ https://roadmap.sh/r?id=654314504352f418f808a645
 - [Linux Fundamentals](https://github.com/vinhtbkit/bkit-kb/wiki/%5BDRAFT%5D-Linux-Fundamentals)
 - [Git](https://github.com/vinhtbkit/bkit-kb/wiki/%5BDRAFT%5D-Git-Fundamentals)
 - Java:
+  - [Java Syntax](https://github.com/vinhtbkit/bkit-kb/wiki/%5BDraft%5D-Training-Guide-%E2%80%90-Java-Syntax)
   - [OOP in Java](https://github.com/vinhtbkit/bkit-kb/wiki/%5BDraft%5D-Training-Guide-%E2%80%90-OOP-in-Java)
   - [Java Exception](https://github.com/vinhtbkit/bkit-kb/wiki/%5BDraft%5D-Training-Guide-%E2%80%90-Java-Exception)
 - Spring
