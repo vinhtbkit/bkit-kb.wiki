@@ -68,7 +68,7 @@ Chained Exceptions in Java **`REQUIRED`**:
  
 ## Assignments:
 **Requires**:
-> Java syntax, Java 11 or higher
+> Java 11 or higher, using the command line to compile and execute.
    
 **Exercise**:  
 1. Write a Java program that throws a checked exception and catches it using a try-catch block.
