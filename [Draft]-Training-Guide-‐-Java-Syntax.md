@@ -28,15 +28,12 @@ Java is a popular programming language, created in 1995.
 
   
 ### Java - Variables **`REQUIRED`**: 
-- Variables
-- Naming
   
 **References**:
 - https://docs.oracle.com/javase/tutorial/java/nutsandbolts/variables.html
 - https://www.geeksforgeeks.org/variables-in-java/?ref=lbp
 - https://www.tutorialspoint.com/Final-static-variables-in-Java
 - https://www.geeksforgeeks.org/variable-scope-in-java/?ref=lbp
-- https://www.geeksforgeeks.org/java-naming-conventions/?ref=lbp
   
 
 ### Java Data Types **`REQUIRED`**: 
@@ -71,6 +68,10 @@ Java is a popular programming language, created in 1995.
 ### Expressions, Statements, and Blocks **`REQUIRED`**:
 **References**:
 - https://docs.oracle.com/javase/tutorial/java/nutsandbolts/expressions.html
+  
+### Naming in Java **`REQUIRED`**:
+**References**:
+- https://www.geeksforgeeks.org/java-naming-conventions/?ref=lbp
   
 
 ## Quizzes:
