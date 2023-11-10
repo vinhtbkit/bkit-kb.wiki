@@ -43,4 +43,6 @@
 ### Quizzes
 1. How do you remove a folder and all its content?
 2. What is the difference between the paths: `/home/users/bkit` and `home/users/bkit`?
-3. 
+3. How to change permissions for files with `chmod`. E.g: Grant `write` permission for `others`, remove `execute` permission for `group`
+4. How to know owner and group of a file?
+5. How do you find and count all `.sh` files in a folder?
