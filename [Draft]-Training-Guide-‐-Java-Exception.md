@@ -27,7 +27,11 @@ When executing a Java program an unwanted or unexpected event will occur.
 - https://www.geeksforgeeks.org/checked-vs-unchecked-exceptions-in-java/?ref=lbp
   
   
-### Hanlde exception in Java **`REQUIRED`**:
+### Handle exception in Java **`REQUIRED`**:
+Some questions for this session:
+- How to handle an exception?
+- When we should rethrow and when should handle an exception?
+- How to log an exception properly?
   
 **References**:
 - https://www.geeksforgeeks.org/try-catch-throw-and-throws-in-java/?ref=lbp
@@ -36,8 +40,8 @@ When executing a Java program an unwanted or unexpected event will occur.
 - https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html
 - https://www.geeksforgeeks.org/throw-throws-java/?ref=lbp
 - https://www.geeksforgeeks.org/exception-handling-with-method-overriding-in-java/?ref=lbp
-   
-
+- https://www.geeksforgeeks.org/best-practices-to-handle-exceptions-in-java/ 
+  
 ### Custom an exception **`REQUIRED`**:
   
 **References**:
