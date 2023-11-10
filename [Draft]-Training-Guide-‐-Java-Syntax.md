@@ -30,39 +30,45 @@ Java is a popular programming language, created in 1995.
 ### Java - Variable Types **`REQUIRED`**: 
   
 **References**:
-- https://www.tutorialspoint.com/java/java_variable_types.htm
+- https://docs.oracle.com/javase/tutorial/java/nutsandbolts/variables.html
 - https://www.geeksforgeeks.org/variables-in-java/?ref=lbp
 - https://www.tutorialspoint.com/Final-static-variables-in-Java
 - https://www.geeksforgeeks.org/variable-scope-in-java/?ref=lbp
   
 
 ### Java Data Types **`REQUIRED`**: 
+- Primitive Data Type: such as boolean, char, int, short, byte, long, float, and double
+- Non-Primitive Data Type or Object Data type: such as String, Array, Class, Object, Interface,...
   
 **References**:
 - https://www.geeksforgeeks.org/data-types-in-java/?ref=lbp
-- https://www.tutorialspoint.com/java/java_basic_datatypes.htm
-- https://www.w3schools.com/java/java_data_types.asp
+- https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html
 - https://www.w3schools.com/java/java_type_casting.asp
 - https://www.geeksforgeeks.org/primitive-data-type-vs-object-data-type-in-java-with-examples/?ref=lbp
 - String in Java: https://www.geeksforgeeks.org/strings-in-java/
 - https://www.geeksforgeeks.org/wrapper-classes-java/?ref=lbp
-- Arrays: https://www.w3schools.com/java/java_arrays.asp
     
 
 ### Operators in Java **`REQUIRED`**:
   
+- Assignment, Arithmetic, and Unary Operators
+- Equality, Relational, and Conditional Operators
+  
 **References**:
+- https://docs.oracle.com/javase/tutorial/java/nutsandbolts/operators.html
 - https://www.geeksforgeeks.org/operators-in-java/?ref=lbp
-- https://www.tutorialspoint.com/java/java_basic_operators.htm
-- https://www.w3schools.com/java/java_conditions.asp
-- https://www.w3schools.com/java/java_switch.asp
-- https://www.w3schools.com/java/java_while_loop.asp
-- https://www.w3schools.com/java/java_for_loop.asp
-- https://www.w3schools.com/java/java_break.asp
 - Understand the `==` operator and `equals` method: 
  >- https://www.geeksforgeeks.org/difference-between-and-equals-method-in-java/
  >- https://www.baeldung.com/java-equals-method-operator-difference
     
+### Control Flow Statements **`REQUIRED`**:
+**References**:
+- https://docs.oracle.com/javase/tutorial/java/nutsandbolts/flow.html
+
+### Expressions, Statements, and Blocks **`REQUIRED`**:
+**References**:
+- https://docs.oracle.com/javase/tutorial/java/nutsandbolts/expressions.html
+  
 
 ## Quizzes:
 - How to compile a Java file? 
@@ -90,8 +96,7 @@ java CountWords "Hello World"
 > 11
 ```
 
-Can use the Scanner to get the input: https://www.geeksforgeeks.org/scanner-class-in-java/
-
+***Note**: The user input will be obtained from the `args` parameter of the `public static void main(String[] args)`.
 
 
 
