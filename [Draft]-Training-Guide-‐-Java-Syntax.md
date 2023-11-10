@@ -79,8 +79,17 @@ Java is a popular programming language, created in 1995.
 **Exercise**:  
 
 1. Write a small program to calculate the sum of array integer numbers inputted from the command line. Ex: input: 1,2,3,4,5 -> you need to split the string by `,` to get an array integer number.
+```sh
+java Sum 1,2,3,4,5
+> 15
+```
+
 2. Write a small program to count words (not numbers) from a string inputted from the command line.
-  
+```sh
+java CountWords "Hello World"
+> 11
+```
+
 Can use the Scanner to get the input: https://www.geeksforgeeks.org/scanner-class-in-java/
 
 
