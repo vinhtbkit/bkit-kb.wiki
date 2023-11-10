@@ -25,7 +25,6 @@ Object-oriented programming aims to implement real-world entities like inheritan
 - https://www.javatpoint.com/java-oops-concepts
 - https://www.w3schools.com/java/java_oop.asp
 - https://www.geeksforgeeks.org/java-not-purely-object-oriented-language/?ref=lbp
-- https://www.geeksforgeeks.org/java-naming-conventions/?ref=lbp
   
 ### Class **`REQUIRED`**: 
   
