@@ -81,30 +81,49 @@ public class CustomCloseable implements AutoCloseable {
   
 }
 ```
-- What exception will be thrown in the following code?
 ```java
+public class ExceptionExample {
+
   public static void main(String[] args) throws Exception {
 
+    try {
+      tryCatchFinally();
+    } catch (Exception ex) {
+      // What is an exception thrown here?
+      System.out.println(ex.getMessage());
+    }
+
+    try {
+      tryWithResource();
+    } catch (Exception ex) {
+      // What is an exception thrown here? How can we retrieve an IOException that is thrown by customCloseable.close()? What exception type of it this case?
+      System.out.println(ex.getMessage());
+    }
+  }
+
+  public static void tryCatchFinally() throws IOException {
     CustomCloseable customCloseable = new CustomCloseable();
     try {
       System.out.println(customCloseable);
       throw new IllegalArgumentException("exception in try block");
     } catch (IllegalArgumentException e) {
-      throw new IllegalArgumentException("exception in catch block");
+      throw new IllegalArgumentException("exception in catch block", e);
     } finally {
       customCloseable.close();
     }
-```
-- What exception will be thrown in the following code? How can we retrieve an IOException that is thrown by customCloseable.close()? What exception type of it this case?
-```java
-public static void main(String[] args) throws Exception {
+  }
 
+  public static void  tryWithResource() throws IOException {
     try (CustomCloseable customCloseable = new CustomCloseable()) {
       System.out.println(customCloseable);
       throw new IllegalArgumentException("exception in try block");
     } catch (IllegalArgumentException exception) {
       throw new IllegalArgumentException("exception in catch bock", exception);
+    } catch (IOException e) {
+      throw new IOException(e);
     }
+  }
+
 }
 ```
 
@@ -119,12 +138,8 @@ public static void main(String[] args) throws Exception {
 2. Write a Java program that throws an unchecked exception and catches it using a try-catch block.
 3. Write a small program to calculate the sum of array integer numbers inputted from the command line. Ex: input: 1,2,3,4,5 
 > - You need to split the string by `,` to get an array integer number. The input may include strings, Ex: 1, two, three,4,5 
-> - You should try to parse a string to an integer and handle the exception thrown, catch the exception, and display an error message to the user.   
-4. Write a program using the `try with resource` to open, read, and close a file.
-
-
-
-
+> - You should write a validate method that tries to parse a string to an integer and handle the exception thrown, catch the exception, and display invalid numbers to the user.   
+4. Create a custom class that follows the `Closeable` or `AutoCloseable` interface. This class should have a method named `divide`, which takes two parameters, `x` and `y`, and calculates the result of `x/y`. Afterward, write a program that retrieves values for x and y from the user input. Utilize the `try-with-resources` statement to instantiate an object of your custom class and invoke the divide method to obtain the result. Finally, display the result to the user. Don't forget to catch and handle the `ArithmeticException` when calculating, should display a clear error message to the user if the exception occurs.
 
 
 
