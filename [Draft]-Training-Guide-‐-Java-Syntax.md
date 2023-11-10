@@ -11,7 +11,7 @@ Java is a popular programming language, created in 1995.
 
 ------
 
-Intro to Java **`REQUIRED`**:
+### Intro to Java **`REQUIRED`**:
   
 **References**:
 - Start with a `Hellow World`: https://www.w3schools.com/java/default.asp
@@ -19,7 +19,7 @@ Intro to Java **`REQUIRED`**:
 - Setup and run a Java file in the command line: https://www.w3schools.com/java/java_getstarted.asp
   
 
-Java Syntax **`REQUIRED`**:
+### Java Syntax **`REQUIRED`**:
   
 **References**:
 - https://www.w3schools.com/java/java_syntax.asp
@@ -27,7 +27,7 @@ Java Syntax **`REQUIRED`**:
 - https://www.tutorialspoint.com/java/java_basic_syntax.htm
 
   
-Java - Variable Types **`REQUIRED`**: 
+### Java - Variable Types **`REQUIRED`**: 
   
 **References**:
 - https://www.tutorialspoint.com/java/java_variable_types.htm
@@ -36,7 +36,7 @@ Java - Variable Types **`REQUIRED`**:
 - https://www.geeksforgeeks.org/variable-scope-in-java/?ref=lbp
   
 
-Java Data Types **`REQUIRED`**: 
+### Java Data Types **`REQUIRED`**: 
   
 **References**:
 - https://www.geeksforgeeks.org/data-types-in-java/?ref=lbp
@@ -49,7 +49,7 @@ Java Data Types **`REQUIRED`**:
 - Arrays: https://www.w3schools.com/java/java_arrays.asp
     
 
-Operators in Java **`REQUIRED`**:
+### Operators in Java **`REQUIRED`**:
   
 **References**:
 - https://www.geeksforgeeks.org/operators-in-java/?ref=lbp
