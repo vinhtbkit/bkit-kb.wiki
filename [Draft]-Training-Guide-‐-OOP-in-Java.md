@@ -95,11 +95,11 @@ Object-oriented programming aims to implement real-world entities like inheritan
 - Why Do We Need Java Inheritance? And How to Use Inheritance in Java?
 - Why Do We Need Java Abstraction? Distinguish Encapsulation vs Abstraction. Difference between Interface class vs Abstract class in Java.
 - What are method overloading and method override? Differences.
-- How many constructors A class can have?
+- How many constructors a class can have?
 - If we do not define a modifier for a method, attribute,... What is a default? And its scopes?
 - Why Java not is a purely object-oriented language?
 - Could you explain the difference between OOP and POP (Procedural Oriented Programming) and Object-based programming? 
-- What is the purpose of `getters` and `setters` in a class?
+- What is the purpose of `getters` and `setters` in a class? Why don't we just use `public` fields?
 
 ## Assignments:
 **Requires**:
