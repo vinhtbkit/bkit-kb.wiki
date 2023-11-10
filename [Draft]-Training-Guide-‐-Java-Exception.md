@@ -54,7 +54,7 @@ When executing a Java program an unwanted or unexpected event will occur.
 1. What is an exception in Java? How many exception types are in Java? What do you understand about throwables in Java?
 2. What are the differences between checked and unchecked exceptions? Pros and Cons of checked and unchecked exceptions?
 3. What are the differences between error and exception?
-4. What are StackOverflowError and OutOfMemoryError?
+4. What is NullPointerException?
 5. What is exception propagation in Java?
 6. What are chained exceptions in Java?
 7. What is the difference between the `throw` and `throws` keywords?
