@@ -118,7 +118,7 @@ public class ExceptionExample {
       System.out.println(customCloseable);
       throw new IllegalArgumentException("exception in try block");
     } catch (IllegalArgumentException exception) {
-      throw new IllegalArgumentException("exception in catch bock", exception);
+      throw new IllegalArgumentException("exception in catch block", exception);
     } catch (IOException e) {
       throw new IOException(e);
     }
