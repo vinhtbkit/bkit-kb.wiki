@@ -13,21 +13,21 @@ When executing a Java program an unwanted or unexpected event will occur.
 ------
 
 
-What are Java Exceptions **`REQUIRED`**:
+### What are Java Exceptions **`REQUIRED`**:
   
 **References**:
 - https://www.geeksforgeeks.org/exceptions-in-java/?ref=lbp
 - General: https://www.baeldung.com/java-exceptions
   
 
-Types of Exception **`REQUIRED`**:
+### Types of Exception **`REQUIRED`**:
   
 **References**:
 - https://www.geeksforgeeks.org/types-of-exception-in-java-with-examples/?ref=lbp
 - https://www.geeksforgeeks.org/checked-vs-unchecked-exceptions-in-java/?ref=lbp
   
   
-Hanlde exception in Java **`REQUIRED`**:
+### Hanlde exception in Java **`REQUIRED`**:
   
 **References**:
 - https://www.geeksforgeeks.org/try-catch-throw-and-throws-in-java/?ref=lbp
@@ -38,14 +38,13 @@ Hanlde exception in Java **`REQUIRED`**:
 - https://www.geeksforgeeks.org/exception-handling-with-method-overriding-in-java/?ref=lbp
    
 
-Custom an exception **`REQUIRED`**:
+### Custom an exception **`REQUIRED`**:
   
 **References**:
-- https://www.geeksforgeeks.org/try-catch-throw-and-throws-in-java/?ref=lbp
-- https://www.geeksforgeeks.org/flow-control-in-try-catch-finally-in-java/?ref=lbp
-- https://www.geeksforgeeks.org/throw-throws-java/?ref=lbp
+- https://www.geeksforgeeks.org/user-defined-custom-exception-in-java/
+- https://www.baeldung.com/java-new-custom-exception
   
-Chained Exceptions in Java **`REQUIRED`**:
+### Chained Exceptions in Java **`REQUIRED`**:
   
 **References**:
 - https://www.geeksforgeeks.org/chained-exceptions-java/?ref=lbp
