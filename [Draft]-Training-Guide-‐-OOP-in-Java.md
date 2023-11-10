@@ -27,48 +27,48 @@ Object-oriented programming aims to implement real-world entities like inheritan
 - https://www.geeksforgeeks.org/java-not-purely-object-oriented-language/?ref=lbp
 - https://www.geeksforgeeks.org/java-naming-conventions/?ref=lbp
   
-Class **`REQUIRED`**: 
+### Class **`REQUIRED`**: 
   
 **References**:
 - https://www.w3schools.com/java/java_classes.asp
 - https://www.geeksforgeeks.org/classes-objects-java/?ref=lbp
     
-Object **`REQUIRED`**: 
+### Object **`REQUIRED`**: 
   
 **References**:
 - https://www.w3schools.com/java/java_classes.asp
 - https://www.geeksforgeeks.org/classes-objects-java/?ref=lbp
 
-Constructors **`REQUIRED`**:
+### Constructors **`REQUIRED`**:
   
 **References**:
 - https://www.w3schools.com/java/java_constructors.asp
 - https://www.geeksforgeeks.org/constructors-in-java/?ref=lbp
   
-Attributes **`REQUIRED`**:
+### Attributes **`REQUIRED`**:
   
 **References**:
 - https://www.w3schools.com/java/java_class_attributes.asp
   
-Methods **`REQUIRED`**: 
+### Methods **`REQUIRED`**: 
   
 **References**:
 - https://www.w3schools.com/java/java_class_methods.asp
 - https://www.geeksforgeeks.org/methods-in-java/?ref=lbp
   
-Modifiers **`REQUIRED`**:
+### Modifiers **`REQUIRED`**:
   
 **References**:
 - https://www.geeksforgeeks.org/access-modifiers-java/?ref=lbp
 - https://www.w3schools.com/java/java_modifiers.asp
   
-Inheritance **`REQUIRED`**:
+### Inheritance **`REQUIRED`**:
   
 **References**:
 - https://www.geeksforgeeks.org/inheritance-in-java/?ref=lbp
 - https://www.w3schools.com/java/java_inheritance.asp
   
-Polymorphism **`REQUIRED`**:
+### Polymorphism **`REQUIRED`**:
 
 - Compile-time Polymorphism
 - Runtime Polymorphism
@@ -77,14 +77,14 @@ Polymorphism **`REQUIRED`**:
 - https://www.geeksforgeeks.org/polymorphism-in-java/?ref=lbp
 - https://www.w3schools.com/java/java_polymorphism.asp
   
-Abstraction **`REQUIRED`**:
+### Abstraction **`REQUIRED`**:
   
 **References**:
 - https://www.geeksforgeeks.org/abstraction-in-java-2/?ref=lbp
 - https://www.w3schools.com/java/java_abstract.asp
 - https://www.w3schools.com/java/java_interface.asp
   
-Encapsulation **`REQUIRED`**:
+### Encapsulation **`REQUIRED`**:
   
 **References**:
 - https://www.geeksforgeeks.org/encapsulation-in-java/?ref=lbp
