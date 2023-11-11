@@ -105,26 +105,22 @@ Object-oriented programming aims to implement real-world entities like inheritan
 > Knowledge about OOPs in Java, Java Syntax
   
 **Exercise**:  
-We have three shapes: Circle, Rectangle, and Square.  
-Know that 3 shapes need to have general information below:  
+We have three shapes: Circle, Rectangle, and Square. Each object type has general information below:  
 - color
 - is filled or not
-  
-The purpose here is we want to calculate the area and perimeter, and show the information about the color, filled,... of each shape.  
-As we know to calculate the area and perimeter for:
+
+FYI, to calculate the area and/or perimeter for:
 - Circle: we need a radius
 - Rectangle: we need a width and height
 - Square: we need a side
 
 Requirements:
-- You must select the type for each attribute by yourself.
-- Create a superclass `Shape` and its subclasses `Circle`, `Rectangle`, and `Square`.
-- Shape is an abstract class containing 3 abstract methods: getArea(), getPerimeter(), and toString() (this function will show the information for each shape), where its subclasses must provide its implementation, and 2 general attributes like the above color and filled.
-- The color and filled attribute should make sense to each other. Ex: filled should be true when color is set, if color is null filled should be false.
-- Each subclass should have its individual attributes and can access the general attributes from the superclass (in case here is the `Shape` class).
-- Write 2 constructors for each class: an empty constructor and a full attribute constructor, and write the getter and setter for each attribute.
-- Write the implementation of calculating the area, and perimeter, and show the information for each subclass.
+- Write a Java program that model above shapes. You should be using `Interface` and/or `Abstract Class` to model the `Shape`. 
+- Each `Shape` implementation should contain methods to get area, perimeter
+- The `color` and `filled` attribute should make sense to each other. Ex: filled should be true when color is set, if color is null filled should be false.
+- Write a toString method to display the shape information: color, filled, radius/width-height/side
 - Then write some tests by yourself to check the working of these classes:
+- Write utility methods to get the shape having max area from an array of shapes
 > Example: 
 ```java
 Shape s1 = new Circle(3.5, "red", false);  
