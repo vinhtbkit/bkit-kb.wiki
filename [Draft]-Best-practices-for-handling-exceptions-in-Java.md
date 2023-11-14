@@ -1,33 +1,20 @@
-### Some tips for handling exceptions: 
-  https://www.geeksforgeeks.org/best-practices-to-handle-exceptions-in-java/
-
 
 ### Choosing between checked exceptions and unchecked exceptions 
   
 Choosing between checked and unchecked exceptions depends on the nature of the exception and how you expect the calling code to handle it.
   
 **Checked Exceptions**:
+- **Expected and Recoverable Situations:** when the exceptional situation is expected and recoverable.
+  - E.g: if your method performs file I/O, it might throw a checked IOException. The calling code can catch this exception and take appropriate action, such as displaying an error message or asking the user to provide a valid file name.
   
-- **Expected and Recoverable Situations:**
+- **Forcing Handling**: when you want to force the calling code to handle the exception explicitly.
+  - This can make the code more robust by ensuring that the calling code acknowledges and deals with potential issues.
   
-  Use checked exceptions when the exceptional situation is expected and recoverable.
-  For example, if your method performs file I/O, it might throw a checked IOException. The calling code can catch this exception and take appropriate action, such as displaying an error message or asking the user to provide a valid file name.
-  
-- **Forcing Handling**:
-  
-  Use checked exceptions when you want to force the calling code to handle the exception explicitly.
-  This can make the code more robust by ensuring that the calling code acknowledges and deals with potential issues.
-  
-- **Compile-Time Checking**:
-  
-  Checked exceptions provide compile-time checking, meaning that the compiler will enforce handling or declaration of these exceptions.
-  This helps catch potential issues early in the development process.
+- **Compile-Time Checking**: Checked exceptions provide compile-time checking
+  - Compiler will enforce handling or declaration of these exceptions.
+  - Helps catch potential issues early in the development process.
 
-**When should we use the checked exception in Java?**
-  
-Checked exceptions are intended for scenarios where recovery is possible, and the calling code can take appropriate action. They provide a way to enforce error checking at compile-time, making the code more robust and forcing developers to handle potential issues explicitly. However, it's important to strike a balance and not overuse checked exceptions, as they can lead to verbose and cluttered code. Use them judiciously for scenarios where recovery is meaningful and feasible.
-  
-Examples:
+**Example Use-cases**:
   
 1. **File I/O Operations**:  
   Operations involving file I/O, such as reading from or writing to files, often throw checked exceptions like IOException. These exceptions indicate potential issues with file access, and developers are expected to handle or propagate them.
@@ -75,25 +62,11 @@ public class CustomValidationException extends Exception {
 ```
   
 **Unchecked Exceptions**:
+- **Runtime Errors**: for errors that are typically not recoverable at runtime, such as NullPointerException, ArrayIndexOutOfBoundsException, etc.
+  - Unchecked exceptions are often used for programming errors or situations that should *NOT* occur during normal execution.
+- **Convenience**: can be more convenient in situations where it might be cumbersome to declare or catch checked exceptions at every level of the call stack.  
 
-- **Runtime Errors**:
-  
-  Use unchecked exceptions (usually subclasses of RuntimeException) for errors that are typically not recoverable at runtime, such as NullPointerException, ArrayIndexOutOfBoundsException, etc.
-  Unchecked exceptions are often used for programming errors or situations that should not occur during normal execution.
-  
-- **Convenience**:
-  
-  Unchecked exceptions can be more convenient in situations where it might be cumbersome to declare or catch checked exceptions at every level of the call stack.
-  
-- **Expressiveness**:
-  
-  Unchecked exceptions can be more expressive for signaling unexpected or unrecoverable errors. They indicate that something has gone seriously wrong, and the normal flow of the program cannot continue.
-  
-**When should we use the un-checked exception in Java?**
-  
-Unchecked exceptions are typically used for situations that indicate programming errors, unexpected runtime conditions, or situations where recovery is not feasible. It's important to note that while unchecked exceptions don't require explicit handling, it's still a good practice to address potential issues during development and testing to ensure the robustness of your application. Unchecked exceptions are typically reserved for exceptional situations that indicate a problem in the code or environment, and they should be used judiciously to avoid masking issues or making the code harder to understand.
-
-Examples:
+**Examples:**
   
 1. **Programming Errors**:  
   Unchecked exceptions are often used to signal programming errors that should be fixed during development, such as null pointer dereferences (NullPointerException), array index out of bounds (ArrayIndexOutOfBoundsException), or using an incorrect method argument (IllegalArgumentException).  
@@ -163,8 +136,10 @@ public void processFile(String fileName) throws IOException {
 }
 ```
 2. **Enhancing Information**:  
-  Re-throw an exception if you want to enhance or provide additional information about the exception before propagating it.  
-  This can be useful for adding more context or details to the exception message.
+- Re-throw an exception if you want to enhance or provide additional information about the exception before propagating it.  
+- This can be useful for adding more context or details to the exception message.
+- Another use-case is to convert an exception into a new exception
+- Re-throwing an exception **SHOULD** include the original exception, so it can be retrieved with `getCause()`
 ```java
 public void performOperation() throws CustomException {
     try {
@@ -247,9 +222,14 @@ public class Example {
     }
 }
 ```
+
 3. **Log Business-Specific Information**:  
   - Include information related to the business logic or domain of your application.  
-  - This can be especially helpful in understanding how the application's business rules are interacting with the exception.
+  - **Avoid Logging Sensitive Information**:  
+    - Never log sensitive information such as passwords, credit card numbers, or personally identifiable information...
+    - Ensure that your log statements do not include sensitive data that could be misused if logs are accessed by unauthorized individuals.  
+    - If you need to log information that is sensitive but necessary for debugging, consider using masking or redaction to hide part of the information. This ensures that sensitive data is not exposed in clear text in the logs.
+
 ```java
 public class PaymentProcessor {
     private static final Logger logger = LoggerFactory.getLogger(PaymentProcessor.class);
@@ -271,8 +251,8 @@ public class PaymentProcessor {
 ```
 4. **Use Log Levels Appropriately**:  
   - Choose the appropriate log level based on the severity of the exception.  
-  - Use higher log levels (e.g., error) for exceptions that represent critical errors, and lower log levels (e.g., info or debug) for less severe issues or informational messages.  
   - Common logging levels include error, warn, info, debug, and trace.
+  - **Notice**: the exceptions are *NOT* necessarily logged with `error` or `warn` level. These two levels often indicate that there are some issues with your system, and you absolutely should not log with `error` or `warn` when you dealing with errors from user inputs, or some external third parties not working.
 5. **Include Exception Stack Trace**:  
   - Include the full stack trace of the exception in the log.  
   - This provides detailed information about the exception, including the line numbers in your code where the exception occurred.  
@@ -294,10 +274,9 @@ public class Example {
   - Ensure that your logging framework is configured appropriately.  
   - This may involve specifying log levels, log file locations, and other settings.  
   - Centralized configuration makes it easier to manage logging consistently across your application.  
-7. **Avoid Logging Sensitive Information**:  
-  - Never log sensitive information such as passwords, credit card numbers, or personally identifiable information (PII).  
-  - Ensure that your log statements do not include sensitive data that could be misused if logs are accessed by unauthorized individuals.  
-  - If you need to log information that is sensitive but necessary for debugging, consider using masking or redaction to hide part of the information. This ensures that sensitive data is not exposed in clear text in the logs.
 
+
+### References:
+- Some tips for handling exceptions: https://www.geeksforgeeks.org/best-practices-to-handle-exceptions-in-java/
 
 
