@@ -155,11 +155,11 @@
   - https://maven.apache.org/guides/introduction/introduction-to-profiles.html
   - https://www.baeldung.com/maven-profiles
 
-#### 5. Dependency 
-#### 6. Architect 
-#### 7. Plugins (OPTIONAL)
-#### 8. ANT (OPTIONAL)
-#### 9. Assembly (OPTIONAL)
+### Dependency 
+### Architect 
+### Plugins (OPTIONAL)
+### ANT (OPTIONAL)
+### Assembly (OPTIONAL)
 
 
-# Assignment
+### Assignment
