@@ -129,9 +129,32 @@
 #### 4. Profiles
 - Purpose
 - What are the different types of profile? Where is each defined?
+- Adding a new profile
+- Activating a profile
+  - Explicitly
+  - Implicitly
+    - Based on OS
+    - Based on system properties
+    - Based on presence of files
+- Deactivating a profile
+- Which areas of a POM can be customized by each type of profile? Why?
+- Profile Order
 - Quizzes!
+  - Please explain this command line? <br />
+  `mvn groupId:artifactId:goal -P profile-1,profile-2,?profile-3` 
+  - I have a settings.xml file with a profile named `demo-skip-test`, how to run this profile in a project
+  ```
+  <profile>
+    <id>demo-skip-test</id>
+    <properties>
+      <maven.test.skip>true</maven.test.skip>
+    </properties>
+  </profile>
+  ```
 - References 
   - https://maven.apache.org/guides/introduction/introduction-to-profiles.html
+  - https://www.baeldung.com/maven-profiles
+
 #### 5. Dependency 
 #### 6. Architect 
 #### 7. Plugins (OPTIONAL)
@@ -139,4 +162,4 @@
 #### 9. Assembly (OPTIONAL)
 
 
-### Assignment
+# Assignment
