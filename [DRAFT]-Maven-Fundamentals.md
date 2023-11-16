@@ -1,25 +1,27 @@
-## Maven Fundamentals
+# Preface
+- Prerequisites
+  - There is some basic knowledge about Maven. If you are a beginner learning Maven, I recommend you go here: https://maven.apache.org/guides/getting-started/maven-in-five-minutes.html before going to this documentation.
 - Goals: 
   - Have knowledge of how to use Maven.
   - Have knowledge of how Maven operates in a project
   - Have knowledge of how Maven builds an infrastructure for a project.
 - Duration
 
-### Qualification Criteria
+# Qualification Criteria
 - Installing Maven on your OS
 - Maven Lifecycle
 - Maven Plugins
 - Dependency management and its working mechanism
 
-### Maven Overview
-#### Installing Maven on your OS
-#### Maven Lifecycle
+# Maven Overview
+### Installing Maven on your OS
+### Maven Lifecycle
 
-1. Understanding the Maven lifecycle, phases, and goals
+#### 1. Understanding the Maven lifecycle, phases, and goals
 
-As we start using Maven, we need to understand the Maven project lifecycle. Maven is implemented based around the concept of a `build lifecycle`. This means there is a clearly defined process to build and distribute artifacts with Maven.
+> As we start using Maven, we need to understand the Maven project lifecycle. Maven is implemented based around the concept of a `build lifecycle`. This means there is a clearly defined process to build and distribute artifacts with Maven.
 
-What makes up a lifecycle? The stages of a lifecycle are called `phases`. In each phase, one or more `goals` can be executed.
+> What makes up a lifecycle? The stages of a lifecycle are called `phases`. In each phase, one or more `goals` can be executed.
 
 - Build Lifecycle
   - Three built-in build lifecycles: `default`, `clean`, `site`
@@ -45,7 +47,7 @@ What makes up a lifecycle? The stages of a lifecycle are called `phases`. In eac
 - Reference 
   - https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html
 
-2. Understanding the pom file
+#### 2. Understanding the pom file
 - structure POM file
 - Inheritance, Aggregation in POM 
 - Quizzes!
@@ -79,5 +81,62 @@ What makes up a lifecycle? The stages of a lifecycle are called `phases`. In eac
 - References
   - https://maven.apache.org/guides/introduction/introduction-to-the-pom.html
   - https://cguntur.me/2020/06/20/understanding-apache-maven-part-6/
+  - https://maven.apache.org/pom.html 
+
+#### 3. Settings
+- Structure setting.xml file and the purpose of those elements.
+```
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 https://maven.apache.org/xsd/settings-1.0.0.xsd">
+  <localRepository/>
+  <interactiveMode/>
+  <offline/>
+  <pluginGroups/>
+  <servers/>
+  <mirrors/>
+  <proxies/>
+  <profiles/>
+  <activeProfiles/>
+</settings>
+```
+- Configuration 
+  - Simple value
+  - Plugin Groups
+  - Proxies
+  - Mirros
+  - Servers
+
+- Profiles
+  - Activation
+  - Properties
+  - Repositories
+  - Plugin Repositories
+  - Active Profiles
+
+- Settings Level
+  - Global settings
+  - User Settings
+
+- Quizzes!
+  - If there is the same configuration in both global settings and user settings, which configuration takes precedence?
+  - What is the purpose of the server element? When should the server element be used?
+  - How to activate a profile?
+
+- References
+  - https://maven.apache.org/settings.html
+  - https://shareprogramming.net/file-settings-xml-trong-maven-dung-de-lam-gi/#Settings_Level
+
+#### 4. Profiles
+- Purpose
+- What are the different types of profile? Where is each defined?
+- Quizzes!
+- References 
+  - https://maven.apache.org/guides/introduction/introduction-to-profiles.html
+#### 5. Dependency 
+#### 6. Architect 
+#### 7. Plugins (OPTIONAL)
+#### 8. ANT (OPTIONAL)
+#### 9. Assembly (OPTIONAL)
+
 
 ### Assignment
