@@ -180,7 +180,8 @@ We’re going to deploy the project to a self-hosted Nexus repository. When I ru
 ```
 When I run the command `mvn deploy`, what is the version of my artifact? If I run this command twice, what will happen?
 - Suppose I have a `A` dependency, and within this `A` dependency, there are other dependencies as shown below. Can I use the `D` dependency in my project? If yes, which version of the `D` dependency will be used?
-<!-- TODO image -->
+
+<img width="256" alt="dependency" src="https://github.com/vinhtbkit/bkit-kb/assets/92285348/78c13b87-a3d8-428b-9754-4cff8339e0b8">
 
 #### References 
 - https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html
