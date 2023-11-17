@@ -189,10 +189,58 @@ When I run the command `mvn deploy`, what is the version of my artifact? If I ru
 - https://maven.apache.org/pom.html#Repositories
 
 
-### Architect (OPTIONAL)
-### Plugins (OPTIONAL)
-### ANT (OPTIONAL)
-### Assembly (OPTIONAL)
+### Archetypes
+#### 1. Introduction
+- What is Archetype? 
+- Using an Archetype
+- Provided Archetypes
+- What makes up an Archetype? (OPTIONAL)
+#### 2. Creating Archetypes (OPTIONAL)
+- how to use the Archetype Plugin to create a project 
+- how to use the Archetype Plugin to create an archetype from an existing project 
+- Goals of archetype plugin
 
+#### Quizzes
+- The command `mvn archetype:generate` will perform what action?
 
-### Assignment
+#### References 
+- https://maven.apache.org/guides/introduction/introduction-to-archetypes.html
+
+### Plugins
+#### 1. Configuration 
+- Build plugin
+- Reporting plugin
+
+#### 2. Plugins bound to Lifecycles
+- Plugins bound to `Default Lifecycles`
+  - The Resources Plugin
+  - The Compiler Plugin
+  - The Surefire Plugin
+  - The Failsafe Plugin
+  - The Verifier Plugin
+  - The Install Plugin
+  - The Deploy Plugin
+- Plugins bound to `Clean Lifecycles`
+- Plugins bound to `Site Lifecycles`
+
+#### 3. Code Quality Plugins (OPTIONAL)
+- Maven JaCoCo plugin
+- Maven SonarQube plugin
+
+#### 4. Create a plugin (OPTIONAL)
+- Mojo
+
+#### Quizzes
+- When running the `mvn test` command, which plugin will be used?
+
+#### References 
+- https://maven.apache.org/guides/mini/guide-configuring-plugins.html
+- https://www.baeldung.com/core-maven-plugins
+
+# Assignment
+Create a project using the Spring Boot framework with Maven.
+
+- Use Maven archetype to create a project structure with the following configuration: `com.training:my-demo:1.0.0-SNAPSHOT`
+- Add parent dependency `org.springframework.boot:spring-boot-starter-parent:3.1.0`
+- Add the following dependencies: `org.springframework.boot:spring-boot-starter-web`, `org.springframework.boot:spring-boot-configuration-processor`, `spring-boot-configuration-processor:spring-boot-starter-validation`. The version of these dependencies should inherit from the version of the parent dependency.
+
