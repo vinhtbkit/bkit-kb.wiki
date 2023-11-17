@@ -156,7 +156,39 @@
   - https://www.baeldung.com/maven-profiles
 
 ### Dependency 
-### Architect 
+#### 1. The structure of the <dependency> tag
+#### 2. Transitive Dependencies
+#### 3. Dependency Scope
+#### 4. Dependency Management
+#### 5. Dependency Version
+- The mechanism for downloading versions of artifacts.
+- Understanding SNAPSHOT dependencies
+#### Quizzes
+- When we build an application, how does Maven search for dependencies?
+- Let’s assume we have a project under development with a SNAPSHOT version:
+```
+<groupId>com.demo</groupId>
+<artifactId>my-project</artifactId>
+<version>3.0.0-SNAPSHOT</version>
+```
+We’re going to deploy the project to a self-hosted Nexus repository. When I run the command `mvn deploy` what is the version of my artifact?
+- Similarly, I have a project configured like this.
+```
+<groupId>com.demo</groupId>
+<artifactId>my-project</artifactId>
+<version>3.0.5</version>
+```
+When I run the command `mvn deploy`, what is the version of my artifact? If I run this command twice, what will happen?
+- Suppose I have a `A` dependency, and within this `A` dependency, there are other dependencies as shown below. Can I use the `D` dependency in my project? If yes, which version of the `D` dependency will be used?
+<!-- TODO image -->
+
+#### References 
+- https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html
+- https://www.baeldung.com/maven-snapshot-release-repository
+- https://maven.apache.org/pom.html#Repositories
+
+
+### Architect (OPTIONAL)
 ### Plugins (OPTIONAL)
 ### ANT (OPTIONAL)
 ### Assembly (OPTIONAL)
