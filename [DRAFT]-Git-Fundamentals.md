@@ -79,9 +79,10 @@ In this project, trainees are required to create a project from scratch, add a g
   - Add another remote (named `base`) to the project, which points to the ... repository
   - (Simulation: another contributor made some changes upstream) Switch to your main branch, and merge the source code from the remote `hotfix/sudden-change`
   - Now expects the PR to have conflicts, now you resolve it using CLI
-  - (Simulation: capture commits from another contributor) Search for all commits with message `BS-02`. Incorporate changes from those commits into your feature branch.
+  - `OPTIONAL` (Simulation: capture commits from another contributor) Search for all commits with message `BS-02`. Incorporate changes from those commits into your feature branch.
 - Acceptance Criteria
   - Trainee needs to use the CLI to operate with Git, except for working with Pull Requests
+  - Document the list of commands used for each task above
   - The output don't contain any unnecessary Git commits
   - Follow the `Gitflow` workflow
   - If the trainers aren't doing pair coding, the trainer should provide a list of commands step-by-step 
