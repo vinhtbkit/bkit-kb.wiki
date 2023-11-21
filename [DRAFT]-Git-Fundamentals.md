@@ -57,6 +57,23 @@ Trainees are free to select any SCM to practice with this training: Github, Gitl
 - Submodules
 - Git hooks
 
+### Github
+- Find your Github username
+- Config SSH for Github account
+- Create repository. Clone with HTTPs and SSH
+  - `OPTIONAL` Using personal access token
+- Using features: 
+  - Create, edit files on browser
+  - Add collaborators to project
+  - Checking branches and commit history
+  - Working with Pull requests:
+    - Create, comments, merge, decline
+    - Draft PR, suggest code changes
+
+### Bitbucket
+
+### Gitlab
+
 ### Quizzes
 1. How the commits are created and travel from local to remote?
 2. Which files are often ignored from Git?
@@ -66,6 +83,9 @@ Trainees are free to select any SCM to practice with this training: Github, Gitl
 6. How can I switch between different branches without losing the current work, but not creating bad commits?
 7. How can I use different Git accounts in different projects?
 8. What are conflicts? In which cases are conflicts going to happen?
+9. When you are resolving a conflict, how do you abort the progress and keep your work the same before resolving?
+10. Why do we need `hotfix` and `release` branches in Gitflow?
+
 
 ### Assignments
 **The obvious Gitflow**  
@@ -73,13 +93,12 @@ In this project, trainees are required to create a project from scratch, add a g
 - Pre-requisites:
   - A Github account
 - Requirements:
-  - Fork the source code repository at ... and checkout locally
+  - Fork the source code repository at [github:bkit-assignment-git-1](https://github.com/vinhtbkit/bkit-assignment-git-1/issues) and checkout locally. Name this remote: `forked`
   - Create a new feature branch, and update the `changelog.md` with your work ( using the existing formats)
-  - Create a Pull Request (PR) and add your trainer for review.
-  - Add another remote (named `base`) to the project, which points to the ... repository
-  - (Simulation: another contributor made some changes upstream) Switch to your main branch, and merge the source code from the remote `hotfix/sudden-change`
+  - Create a Pull Request (PR) to `main` branch of [github:bkit-assignment-git-1](), and add your trainer for review.
+  - Add another remote (named `base`) to the project, which points to the [github:bkit-assignment-git-1]() repository
+  - (Simulation: another contributor made some changes upstream) Switch to your feature branch, and merge the branch `hotfix/sudden-change` in `base` remote
   - Now expects the PR to have conflicts, now you resolve it using CLI
-  - `OPTIONAL` (Simulation: capture commits from another contributor) Search for all commits with message `BS-02`. Incorporate changes from those commits into your feature branch.
 - Acceptance Criteria
   - Trainee needs to use the CLI to operate with Git, except for working with Pull Requests
   - Document the list of commands used for each task above
