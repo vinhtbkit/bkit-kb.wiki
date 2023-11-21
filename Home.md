@@ -14,3 +14,4 @@ https://roadmap.sh/r?id=654314504352f418f808a645
   - [Spring AOP](https://github.com/vinhtbkit/bkit-kb/wiki/Training-Guide-%E2%80%90-Spring-AOP)
 
 ### Knowledge base
+- [Hibernate Types Mapping](https://github.com/vinhtbkit/bkit-kb/wiki/Using-Hibernate-to-map-a-JSON-to-PostgreSQL)
