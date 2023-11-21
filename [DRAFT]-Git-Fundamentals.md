@@ -5,7 +5,11 @@
 ### Qualification Criteria
 - Trainees need to prove their understanding for Git basics
 - Trainees need to show the Git skills, especially using CLI
-- Trainees knows how to follow the Gitflow workflow
+  - Know how to use the CLI fluently, not only basic usages but also some advanced use cases 
+- Trainees know how to follow the Gitflow workflow
+  - Provide a scenario, knows what branches and process to work on
+  - Knows how to work with Pull Requests and resolve conflicts
+- Trainees know how to use at least one Git tool (Github, Bitbucket, Gitlab...) 
 
 ### Git Overview
 Trainees need to get the basics of the following knowledge:
