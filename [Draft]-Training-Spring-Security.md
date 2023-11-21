@@ -49,7 +49,29 @@
 #### 1. Username and Password
 #### 2. Oauth 2.0 Login
 #### 3. SAML 2.0 Login (OPTIONAL)
+
 ### Authentication Architecture 
+>This architecture is composed of various Authentication filters (BasicAuthenticationFilter, BearerAuthenticationFilter, AbstractAuthenticationProcessingFilter). Some filters may alter or perform additional tasks, but you can envision the basic authentication architecture in Spring Security like this
 
 <img width="1637" alt="authentication" src="https://github.com/vinhtbkit/bkit-kb/assets/92285348/ac2db962-fdc6-403c-9f73-0445442b1f02">
 
+#### 1. Authentication Filter
+- How some authentication filters work, such as `BasicAuthenticationFilter`, `BearerAuthenticationFilter`, `AbstractAuthenticationProcessingFilter`, or any other authentication filter.
+- Authentication interfaces
+- AuthenticationManager 
+- ProviderManager 
+- Research some AuthenticationProviders like DaoAuthenticationProvider, JwtAuthenticationProvider, or any other authentication provider `implements AuthenticationProvider`.
+- SecurityContext
+- How to handle authentication success.
+- How to handle authentication failure.
+- AuthenticationEntryPoint
+
+#### 2. Authentication Events
+
+### Quizzes
+- 
+
+### References
+- https://docs.spring.io/spring-security/reference/servlet/authentication/architecture.html
+- https://reflectoring.io/spring-security/
+- https://medium.com/@rameez.s.shaikh/spring-boot-3-spring-security-6-in-depth-understanding-927bb5e826ee
