@@ -419,6 +419,30 @@ public class JsonStructTest extends TestCase {
 
 * NOTE: with `Embeddable` and `Struct` we can use the HQL/JPQL to query the result, but just with Hibernate 6.2 or higher else we can use the Native query.
 
+  
+
+* My `hibernate.properties` file
+```properties
+# Database connection settings
+
+hibernate.connection.driver_class=org.postgresql.Driver
+hibernate.connection.url=jdbc:postgresql://localhost:5432/hibernate-test
+hibernate.connection.username=user
+hibernate.connection.password=password
+
+# don't need
+#hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+
+# Echo all executed SQL to console
+hibernate.show_sql=true
+hibernate.format_sql=true
+hibernate.highlight_sql=true
+
+# Automatically export the schema
+hibernate.hbm2ddl.auto=update
+
+```
+
 
 
 
