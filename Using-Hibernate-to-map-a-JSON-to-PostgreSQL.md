@@ -17,7 +17,7 @@ create table special
 As you can see we have 2 columns in the table `json_property` and `string_map` with the type is `jsonb`. The question here is how to map this `jsonb` with Hibernate.
   
 * `json_property` is an Object in Java
-* `string_map` will be a Map in Java
+* `string_map` is a `Map` in Java
 
 - Define an Entity
 
