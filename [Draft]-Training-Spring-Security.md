@@ -11,6 +11,7 @@
 
 # Getting Spring security
 - This [link](https://docs.spring.io/spring-security/reference/getting-spring-security.html) describes how to obtain the Spring Security binaries. 
+
 # Servlet Applications
 ## Architecture within Servlet based applications.
 
@@ -18,6 +19,7 @@
 
 ## Filters
 > If you want to understand these concepts clearly, my suggestion is to set up a default Spring Security and then set up debugging in the `doFilter` methods of the `DelegatingFilterProxy` and `FilterChainProxy` classes.
+
 ### 1. DelegatingFilterProxy
 ### 2. FilterChainProxy
 ### 3. SecurityFilterChain
@@ -32,6 +34,7 @@
 ![multi-securityfilterchain](https://github.com/vinhtbkit/bkit-kb/assets/92285348/be9cdec6-2acf-4782-adf4-ce2d043ce3c5)
 
   - If a URL of /api/messages/ is requested, which `SecurityFilterChain` is used? Does the remaining `SecurityFilterChain` execute? Explain why it does or does not execute.
+
 ### References
 - https://docs.spring.io/spring-security/reference/servlet/architecture.html
 - https://reflectoring.io/spring-security/
@@ -39,6 +42,14 @@
 - https://medium.com/@rameez.s.shaikh/spring-boot-3-spring-security-6-in-depth-understanding-927bb5e826ee
 - https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/web/filter/DelegatingFilterProxy.html (OPTIONAL)
 
-##
+## Authentication
+### Authentication Mechanisms
+> Some mechanisms supported by Spring Security.
 
+#### 1. Username and Password
+#### 2. Oauth 2.0 Login
+#### 3. SAML 2.0 Login (OPTIONAL)
+### Authentication Architecture 
+
+<img width="1637" alt="authentication" src="https://github.com/vinhtbkit/bkit-kb/assets/92285348/ac2db962-fdc6-403c-9f73-0445442b1f02">
 
