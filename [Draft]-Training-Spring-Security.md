@@ -75,3 +75,4 @@
 - https://docs.spring.io/spring-security/reference/servlet/authentication/architecture.html
 - https://reflectoring.io/spring-security/
 - https://medium.com/@rameez.s.shaikh/spring-boot-3-spring-security-6-in-depth-understanding-927bb5e826ee
+- https://howtodoinjava.com/spring-security/spring-security-tutorial/
