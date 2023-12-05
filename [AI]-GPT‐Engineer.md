@@ -52,9 +52,43 @@ brew install python-tk
 
 # How to approach GPT-Engineer
 - Have knowledge about OpenAI.
-
-Under construction...
-
+  - Model
+  - Text generation
+  - **Prompt engineering**
+  - Function calling (optional)
+  - Embeddings (optional)
+  - Fine-tuning (optional)
 - Have basic knowledge of Python.
 
-Under construction...
+## Prompt engineering
+Six strategies for getting better results:
+
+- Write clear instructions
+  - Include details in your query to get more relevant answers
+  - Ask the model to adopt a persona
+  - Use delimiters to clearly indicate distinct parts of the input
+  - Specify the steps required to complete a task
+  - Provide examples
+  - Specify the desired length of the output
+- Provide reference text
+  - Instruct the model to answer using a reference text
+  - Instruct the model to answer with citations from a reference text
+- Split complex tasks into simpler subtasks
+  - Use intent classification to identify the most relevant instructions for a user query
+  - For dialogue applications that require very long conversations, summarize or filter previous dialogue 
+  - Summarize long documents piecewise and construct a full summary recursively
+- Give the model time to "think"
+  - Instruct the model to work out its own solution before rushing to a conclusion
+  - Use inner monologue or a sequence of queries to hide the model's reasoning process
+  - Ask the model if it missed anything on previous passes
+- Use external tools
+  - Use embeddings-based search to implement efficient knowledge retrieval
+  - Use code execution to perform more accurate calculations or call external APIs
+  - Give the model access to specific functions
+- Test changes systematically
+  - Evaluate model outputs with reference to gold-standard answers
+
+### References
+- https://platform.openai.com/docs/guides/prompt-engineering
+- https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-openai-api
+- https://learn.deeplearning.ai/chatgpt-prompt-eng/lesson/1/introduction
