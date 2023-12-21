@@ -11,7 +11,7 @@ This section provides learners with most basic knowledge about AI Models, Prompt
 
 ### Prompt Engineering Basic
 - [Elements of a Prompt](https://www.promptingguide.ai/introduction/elements)
-- [Deeplearning.ai Course]((https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/)
+- [Deeplearning.ai Course](https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/)
 
 ### Prompt usages
 See the [Prompt Examples](https://www.promptingguide.ai/introduction/examples) and understand below concepts
@@ -22,20 +22,6 @@ See the [Prompt Examples](https://www.promptingguide.ai/introduction/examples) a
 - Conversation
 - Code Generation
 - Reasoning
-
-### Prompt techniques
-- Zero-shot Prompt
-  - [Prompt Engineering Guide](https://www.promptingguide.ai/techniques/zeroshot)
-  - [Google](https://developers.google.com/machine-learning/resources/prompt-eng#direct_prompting_zero-shot)
-- Few-shot Prompt
-  - [Prompt Engineering Guide](https://www.promptingguide.ai/techniques/fewshot)
-  - [Google](https://developers.google.com/machine-learning/resources/prompt-eng#prompting_with_examples_one-_few-_and_multi-shot)
-- Chain-of-though Prompt
-  - [Prompt Engineering Guide](https://www.promptingguide.ai/techniques/cot)
-  - [Google](https://developers.google.com/machine-learning/resources/prompt-eng#chain-of-thought_prompting)
-- Retrieval Augmented Generation
-  - [Prompt Engineering Guide](https://www.promptingguide.ai/techniques/rag)
-  - [Pinecone](https://www.pinecone.io/learn/retrieval-augmented-generation/)
 
 ## Prompt Engineering with OpenAI
 In this section learners will use OpenAI GPT models to practice with prompt engineering.
@@ -50,13 +36,19 @@ In this section learners will use OpenAI GPT models to practice with prompt engi
   - Creating an account and try working with models at [OpenAI Playground](https://platform.openai.com/playground)  
   - Setup development environment with [Python or Nodejs](https://platform.openai.com/docs/quickstart?context=python)
 
-### OpenAI techniques
-- [Function calling](https://platform.openai.com/docs/guides/function-calling)
-- [Embeddings](https://platform.openai.com/docs/guides/embeddings/what-are-embeddings)
-- [Fine-tuning](https://platform.openai.com/docs/guides/fine-tuning)
-- [Using external tools]()
-
-### Prompt Engineering Best practices
+### Prompt techniques
+- Zero-shot Prompt
+  - [Prompt Engineering Guide](https://www.promptingguide.ai/techniques/zeroshot)
+  - [Google](https://developers.google.com/machine-learning/resources/prompt-eng#direct_prompting_zero-shot)
+- Few-shot Prompt
+  - [Prompt Engineering Guide](https://www.promptingguide.ai/techniques/fewshot)
+  - [Google](https://developers.google.com/machine-learning/resources/prompt-eng#prompting_with_examples_one-_few-_and_multi-shot)
+- Chain-of-though Prompt
+  - [Prompt Engineering Guide](https://www.promptingguide.ai/techniques/cot)
+  - [Google](https://developers.google.com/machine-learning/resources/prompt-eng#chain-of-thought_prompting)
+- Retrieval Augmented Generation
+  - [Prompt Engineering Guide](https://www.promptingguide.ai/techniques/rag)
+  - [Pinecone](https://www.pinecone.io/learn/retrieval-augmented-generation/)
 - [6 strategies](https://platform.openai.com/docs/guides/prompt-engineering)
 
 ### Prompt Safety
@@ -64,6 +56,12 @@ In this section learners will use OpenAI GPT models to practice with prompt engi
 - [Factuality](https://www.promptingguide.ai/risks/factuality)
 - [Biases](https://www.promptingguide.ai/risks/biases)
 - [Safety Best Practices](https://platform.openai.com/docs/guides/safety-best-practices)
+
+### OpenAI techniques
+- [Function calling](https://platform.openai.com/docs/guides/function-calling)
+- [Embeddings](https://platform.openai.com/docs/guides/embeddings/what-are-embeddings)
+- [Fine-tuning](https://platform.openai.com/docs/guides/fine-tuning)
+- [Using external tools]()
 
 ### (Optional) Using langchain to develop
 - [Langchain](https://python.langchain.com/docs/get_started/introduction)
